@@ -5,7 +5,7 @@
 
   **Applied machine learning researcher working on language models and agents.**
 
-  [Website](https://saksornr.github.io/saksorn-site/) ·
+  [Website](https://www.saksorn.com/) ·
   [Google Scholar](https://scholar.google.com/citations?user=xvEb1Q0AAAAJ&hl=en) ·
   [LinkedIn](https://www.linkedin.com/in/saksorn) ·
   [Email](mailto:saksorn.ruang@gmail.com)
@@ -19,7 +19,7 @@ My research spans LLM post-training, reasoning-model evaluation, tool-using agen
 
 ## Selected work
 
-- **[SEATauBench](https://arxiv.org/abs/2606.28715)** — adapting tool-agent-user evaluation to low-resource Southeast Asian languages. Accepted to Findings of EMNLP 2026.
+- **[SEATauBench](https://aclanthology.org/2026.findings-emnlp.502/)** — adapting tool-agent-user evaluation to low-resource Southeast Asian languages. Published in Findings of EMNLP 2026.
 - **[DoTA-RAG](https://arxiv.org/abs/2506.12571)** — Dynamic of Thought Aggregation for retrieval-augmented generation. Oral presentation at the SIGIR 2025 LiveRAG Challenge.
 - **[Talk Less, Call Right](https://arxiv.org/abs/2509.00482)** — improving role-play LLM agents through automatic prompt optimization and role prompting. Spotlight at the EMNLP 2025 WordPlay Workshop.
 
@@ -32,13 +32,28 @@ Retrieval and RAG       ·  Multilingual AI    ·  Production AI systems
 
 Previously, I worked at SCBX R&D and Innovation Lab, CJ MORE, and AI and Robotics Ventures. Through the SCBX–Stanford HAI Corporate Affiliate Program, I also collaborated on AI research and use cases for the SCBX Group.
 
-Explore my [publications](https://saksornr.github.io/saksorn-site/publications.html), [talks](https://saksornr.github.io/saksorn-site/talks.html), [awards](https://saksornr.github.io/saksorn-site/awards.html), and [teaching](https://saksornr.github.io/saksorn-site/teaching.html).
+Explore my [publications](https://www.saksorn.com/publications.html), [talks](https://www.saksorn.com/talks.html), [awards](https://www.saksorn.com/awards.html), and [teaching](https://www.saksorn.com/teaching.html).
 
 <details>
 <summary>About this repository</summary>
 
 This repository contains my static personal website, built with plain HTML, CSS, and JavaScript and deployed through GitHub Pages.
 
-To publish a fork, enable **GitHub Actions** under **Settings → Pages**. The workflow in `.github/workflows/pages.yml` deploys the site whenever changes are pushed to `main`.
+To preview locally, run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000/`.
+
+The Work page is served from `misc.html`. The homepage and Work page share the same five featured entries in static HTML. Update both pages when an entry changes.
+
+### Homepage metrics
+
+- Publications and preprints count the `.publication` entries in `publications.html`, one per co-authored work. Multiple links or versions of a paper count once.
+- Talks and panels count the `.talk` entries in `talks.html`, one per listed speaking appearance.
+- Awards and placements count the entries marked `data-counted-award` in `awards.html`. Count medals and final competitive placements once per event. The finalist result and the game-jam participation are listed separately from the counted awards.
+- Years in AI use 2022 as the starting year. Review the displayed number when a full year has elapsed.
+
+When editing the lists, update the corresponding numbers in `index.html`. Metrics are rendered in HTML so they are visible without JavaScript.
+
+### Images
+
+The Work images are cropped captures of the [EMNLP Paper Atlas](https://emnlp-paper-atlas.saksorn.com/) and the [Edge0 Cartside demo](https://edge0.app/). Publication figures and posters are stored as WebP images under `assets/publications/`. Their captions link to the original paper or poster and the applicable license. The three original covers identify the ICCI issue-ticket paper, ECTI-CON particle swarm paper, and PHYSOR OpenMC paper.
 
 </details>
