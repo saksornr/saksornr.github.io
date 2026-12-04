@@ -36,3 +36,8 @@
 
 /* Keep the landscape lecture artwork compact without cropping its text. */
 #language-model-lecture .engagement-figure img{box-sizing:border-box;width:100%;max-width:220px;height:auto;max-height:none}
+
+.engagement-panelists{margin-top:.5rem;font-size:.85rem}
+.engagement-panelists summary{width:fit-content;cursor:pointer;color:#25344c;font-weight:600}
+.engagement-panelists summary:hover{text-decoration:underline}
+#alumni-spotlight .engagement-figure-wide img{object-position:50% 40%}
