@@ -29,3 +29,7 @@
 .engagement-tag.teaching{background:#edf6ee;color:#285738}
 .engagement-tag.mentoring{background:#f3eef9;color:#60417c}
 .engagement-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Wide crops for the two workshop group photos. */
+.engagement-figure-wide img{box-sizing:border-box;width:100%;height:auto;aspect-ratio:16 / 9;max-height:none;object-fit:cover;object-position:50% 50%}
+#hyper-personalization .engagement-figure-wide img{object-position:50% 76%}
