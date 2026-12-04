@@ -32,3 +32,6 @@
 .pub-rbwr-caption { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .pub-rbwr-caption img { display: block; width: 66px; height: auto; }
 .venue-logo-physor { width: 84px; height: 13px; vertical-align: -1px; }
+
+.pub-bert-pair { align-items: center; }
+.pub-ticket-diagram { display: block; width: 100%; height: auto; }
