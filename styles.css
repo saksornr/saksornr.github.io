@@ -104,6 +104,21 @@ h1, h2, h3 { color: var(--text); font-weight: 500; }
 }
 .about-copy .page-title { margin-bottom: 18px; }
 
+.bio-logo-label { white-space: nowrap; }
+
+.bio-logo-label img {
+  display: inline-block;
+  width: auto;
+  height: 0.95em;
+  margin-inline-end: 0.28em;
+  vertical-align: -0.12em;
+}
+
+.bio-logo-label--large img {
+  height: 1.25em;
+  vertical-align: -0.22em;
+}
+
 p { margin: 0 0 15px; }
 strong { font-weight: 500; }
 
