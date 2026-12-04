@@ -33,3 +33,6 @@
 /* Wide crops for the two workshop group photos. */
 .engagement-figure-wide img{box-sizing:border-box;width:100%;height:auto;aspect-ratio:16 / 9;max-height:none;object-fit:cover;object-position:50% 50%}
 #hyper-personalization .engagement-figure-wide img{object-position:50% 76%}
+
+/* Keep the landscape lecture artwork compact without cropping its text. */
+#language-model-lecture .engagement-figure img{box-sizing:border-box;width:100%;max-width:220px;height:auto;max-height:none}
