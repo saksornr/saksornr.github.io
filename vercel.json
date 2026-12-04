@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/teaching.html",
+      "destination": "/talks.html#teaching",
+      "permanent": true
+    },
+    {
+      "source": "/teaching",
+      "destination": "/talks.html#teaching",
+      "permanent": true
+    }
+  ]
+}
