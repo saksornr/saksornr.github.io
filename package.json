@@ -1,0 +1,11 @@
+{
+  "name": "saksorn-website",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-site.mjs"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "158.0.0",
+    "playwright-core": "1.65.2"
+  }
+}
