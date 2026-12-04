@@ -4,3 +4,5 @@
 .venue-logo-square{width:18px;height:18px;vertical-align:-3px}.venue-logo-sigir{width:61px;height:15px;vertical-align:-2px}.pub-reactor-pair{grid-template-columns:58% 42%;gap:0}.pub-reactor-pair img{max-height:100%;overflow:hidden}.pub-reactor-pair img:first-child{padding:3px 0 3px 4px}.pub-reactor-pair img:nth-child(2){padding:5px 8px 5px 2px}
 
 .pub-reactor-pair{grid-template-rows:minmax(0,1fr)}
+
+.publication-spotlight{margin:6px 0 0;font-size:13px;line-height:1.5}.publication-spotlight img{vertical-align:-4px;border-radius:3px;margin-right:4px}.publication-spotlight span{color:#636c79;margin-left:2px}
