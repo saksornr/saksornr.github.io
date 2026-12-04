@@ -13,7 +13,6 @@
 .pub-info .publication-title { margin: 3px 0 4px; color: #222; font-size: 18px; font-weight: 500; line-height: 1.35; letter-spacing: -.005em; }
 .pub-info .publication-authors, .pub-info .publication-venue, .pub-info .publication-links { font-size: 14px; line-height: 1.55; }
 .pub-info .publication-venue { font-style: normal; margin-top: 6px; }
-.pub-type { display: block; font-size: 11px; line-height: 1.4; letter-spacing: .045em; color: #646d79; }
 .venue-logo { display: inline-block; vertical-align: -3px; width: 24px; height: 17px; object-fit: contain; object-position: left center; margin-right: 5px; }
 .venue-logo-wide { width: 47px; height: 15px; vertical-align: -2px; }
 .venue-logo-square { width: 18px; height: 18px; vertical-align: -3px; }
