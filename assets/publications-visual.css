@@ -27,3 +27,8 @@
   .pub-info .publication-title { margin-top: 0; font-size: 16px; }
   .pub-info .publication-authors, .pub-info .publication-venue, .pub-info .publication-links { font-size: 13px; }
 }
+
+.pub-figure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 5px; }
+.pub-rbwr-caption { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pub-rbwr-caption img { display: block; width: 66px; height: auto; }
+.venue-logo-physor { width: 84px; height: 13px; vertical-align: -1px; }
