@@ -27,10 +27,17 @@
   .pub-info .publication-authors, .pub-info .publication-venue, .pub-info .publication-links { font-size: 13px; }
 }
 
-.pub-figure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 5px; }
 .pub-rbwr-caption { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .pub-rbwr-caption img { display: block; width: 66px; height: auto; }
-.venue-logo-physor { width: 84px; height: 13px; vertical-align: -1px; }
 
-.pub-bert-pair { align-items: center; }
-.pub-ticket-diagram { display: block; width: 100%; height: auto; }
+
+@media (min-width: 641px) {
+  .publication-visual > .pub-thumbnail { align-self: stretch; contain: size; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .publication-visual > .pub-thumbnail > .pub-visual { position: relative; min-height: 0; }
+  .publication-visual > .pub-thumbnail > .pub-visual > img,
+  .publication-visual > .pub-thumbnail > .pub-visual > .pub-concept,
+  .publication-visual > .pub-thumbnail > .pub-visual > .pub-fallback {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left center;
+  }
+  .pub-fallback .pub-concept { width: 100%; height: 100%; }
+}
