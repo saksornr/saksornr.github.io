@@ -42,8 +42,29 @@
 .engagement-panelists summary:hover{text-decoration:underline}
 #alumni-spotlight .engagement-figure-wide img{object-position:50% 40%}
 
-/* Event references sit below the description, not inside the title. */
 .engagement-copy .engagement-event{font-size:.83rem;color:#4c5d75}
+.engagement-event-with-logos {
+  display: flex;
+  align-items: flex-start;
+  gap: .4rem;
+}
+.engagement-logos {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2rem .35rem;
+  max-width: 45%;
+  min-height: 1.28rem;
+}
+.engagement-logos img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 4rem;
+  max-height: 1.125rem;
+}
+.engagement-event-label { min-width: 0; }
 .engagement-copy .engagement-resources{display:flex;flex-wrap:wrap;gap:.24rem 1rem;list-style:none;margin:.6rem 0 0;padding:0;font-size:.83rem}
 .engagement-resources li+li{margin-top:0}
 .engagement-resources a{text-underline-offset:.2em}
