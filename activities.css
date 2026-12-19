@@ -12,21 +12,31 @@
 
 #directory { scroll-margin-top: 24px; margin-bottom: 44px; }
 #directory h4 {
-  margin: 24px 0 8px;
+  margin: 28px 0 14px;
   color: #4c5d75;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
 }
 .web-projects {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
-  column-gap: 36px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 252px), 1fr));
+  gap: 25px 22px;
 }
-.web-projects li {
-  border-top: 1px solid #e5e9ee;
-  padding-block: 14px;
+.web-projects a { display: block; font-weight: 500; }
+.web-projects img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 55 / 32;
+  object-fit: contain;
+  background: #060b13;
+  margin-bottom: 10px;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px #0002;
 }
-.web-projects a { font-weight: 500; }
+.web-projects a:is(:hover, :focus-visible) img {
+  box-shadow: 0 0 0 1px var(--link);
+}
 .web-projects p { margin: 4px 0 0; color: #41464e; font-size: 14px; }
 
 .entry {
