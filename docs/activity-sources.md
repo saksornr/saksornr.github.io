@@ -2,6 +2,10 @@
 
 Both pages serve the files in `assets/activities/` locally. Captions link to original publications where available. The links below record provenance. Reuse terms for third-party images have not all been confirmed.
 
+## Web project logos
+
+The logos in `assets/project-logos/` use each linked project's site icon or touch icon, with a static version for Paper Atlas. The exhibitor map uses the [Techsauce logo](https://techsauce.co/favicon.png). Let-Speak, Agent Skills and RoastMySlop use original SVG marks drawn for this directory.
+
 ## Photos, illustrations and badge
 
 | File | Source |
