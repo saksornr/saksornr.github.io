@@ -1,6 +1,6 @@
 # Awards and Misc image credits
 
-Both pages serve the files in `assets/activities/` locally. The captions link to the original publications. The links below record provenance. Reuse terms for third-party images have not all been confirmed.
+Both pages serve the files in `assets/activities/` locally. Captions link to original publications where available. The links below record provenance. Reuse terms for third-party images have not all been confirmed.
 
 ## Photos, illustrations and badge
 
@@ -13,15 +13,15 @@ Both pages serve the files in `assets/activities/` locally. The captions link to
 | `expand-the-love.webp` | [saksornh on itch.io](https://saksornh.itch.io/expand-the-love) |
 | `dispatcher.webp` | [AI and Robotics Ventures](https://www.linkedin.com/posts/ai-and-robotics-ventures_arv-thedispatcherarvhackhunter-hackathon-activity-7081913172114243585-igLj) |
 | `super-ai.webp` | [AIAT](https://superai.aiat.or.th/2022/2021/hall-of-fame/) |
-| `cora.webp` | [SCBX](https://www.scbx.com/th/news/cora-ai-analyst/) |
+| `cora-launch.webp` | SCBX launch graphic supplied by the site owner · [Announcement](https://www.scbx.com/th/news/cora-ai-analyst/) |
 | `ad-testing.webp` | [SCBX](https://www.scbx.com/th/scbx-exclusive/advertisement-testing/) |
-| `stanford-gates.webp` | [KhanVic](https://commons.wikimedia.org/wiki/File:StanfordGatesCS.jpg) (public domain) |
+| `stanford-campus.webp`, `stanford-campus-preview.webp` | Stanford campus photograph supplied by the site owner |
 | `digital-memory.webp` | [SCBX](https://www.scbx.com/th/scbx-exclusive/deceased-ai/) |
 | `ai-outlook.webp` | [SCBX](https://www.scbx.com/th/news/ai-outlook-2025-vol-2/) |
 | `rovula.webp` | [Rovula](https://rovula.com/) |
 | `cswp.webp` | [Dassault Systèmes](https://www.credly.com/org/dassault-systemes/badge/certified-solidworks-design-professional) |
 
-The Typhoon and Super AI Engineer images are official event graphics. The Gates Building and Rovula Xplorer photos illustrate the institutions and their work. The GenAI talk thumbnail and fuel assembly diagram come from Teaching and Publications.
+The Typhoon and Super AI Engineer images are official event graphics. The Rovula Xplorer photo comes from the company timeline. The GenAI talk thumbnail and fuel assembly diagram come from Teaching and Publications.
 
 ## Logos
 
