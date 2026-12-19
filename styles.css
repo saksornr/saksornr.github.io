@@ -23,6 +23,13 @@ body {
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+summary {
+  list-style: none;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+summary::-webkit-details-marker { display: none; }
+
 .site {
   width: min(calc(100% - 40px), var(--max-width));
   margin: 0 auto;
