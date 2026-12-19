@@ -10,6 +10,25 @@
   scroll-margin-top: 24px;
 }
 
+#directory { scroll-margin-top: 24px; margin-bottom: 44px; }
+#directory h4 {
+  margin: 24px 0 8px;
+  color: #4c5d75;
+  font-size: 15px;
+  font-weight: 500;
+}
+.web-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  column-gap: 36px;
+}
+.web-projects li {
+  border-top: 1px solid #e5e9ee;
+  padding-block: 14px;
+}
+.web-projects a { font-weight: 500; }
+.web-projects p { margin: 4px 0 0; color: #41464e; font-size: 14px; }
+
 .entry {
   display: grid;
   grid-template-columns: 35% minmax(0, 1fr);
@@ -111,7 +130,7 @@
   margin-top: 8px;
   font-size: 14px;
 }
-.entry-links a::after, .press-list a::after {
+.entry-links a::after, .press-list a::after, .web-projects a::after {
   content: "\00a0↗" / "";
   font-size: .9em;
 }
