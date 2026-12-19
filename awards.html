@@ -25,6 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Google+Sans+Text:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="activities.css">
 </head>
 <body>
   <div class="site">
@@ -40,56 +41,79 @@
       </nav>
     </header>
 
-    <main class="page-copy">
+    <main class="page-copy activities">
       <h2 class="page-title">Awards</h2>
-      <div class="activity-list">
-        <article class="activity">
-          <div class="activity-date">2025</div>
-          <div>
-            <h2><a href="https://techsauce.co/news/scbx-wins-5th-acm-sigir-2025-rag-competition" target="_blank" rel="noreferrer">5th Place, ACM SIGIR 2025 LiveRAG Challenge</a></h2>
-            <p>Highest-ranked industry team among 40 teams worldwide, with DoTA-RAG selected for oral and poster presentations. Also recognized in SCBX’s <a href="https://investor.scbx.com/en/document/viewer/187381/annual-report-2025-form-56-1-one-report" target="_blank" rel="noreferrer">Annual Report 2025 (Form 56-1 One Report)</a>, p. 19.</p>
+      <article class="entry">
+        <div class="award-result award-blue">5th <small>Place</small></div>
+        <div class="entry-body">
+          <div class="entry-meta"><img src="assets/bio-logos/sigir.png" alt="SIGIR"> · <time datetime="2025">2025</time></div>
+          <h3 class="entry-title">ACM SIGIR 2025 LiveRAG Challenge</h3>
+          <p>Highest-ranked industry team among 40 teams worldwide, with DoTA-RAG selected for oral and poster presentations. Also recognized in SCBX’s Annual Report 2025 (Form 56-1 One Report), p. 19.</p>
+          <div class="entry-links">
+            <a href="https://techsauce.co/news/scbx-wins-5th-acm-sigir-2025-rag-competition" target="_blank" rel="noopener noreferrer">Techsauce</a>
+            <a href="https://investor.scbx.com/en/document/viewer/187381/annual-report-2025-form-56-1-one-report" target="_blank" rel="noopener noreferrer">SCBX Annual Report · p. 19</a>
           </div>
-        </article>
-        <article class="activity">
-          <div class="activity-date">Jun 2024</div>
-          <div>
-            <h2>1st Prize, Typhoon AI Hackathon 2024</h2>
-            <p>Built MANage In The Middle (MITM), a personalized meeting summarizer and feedback tool, in two days at SCB 10X in Bangkok. Combined ASR with Typhoon 1.5X 70B agents and a hierarchical summarization RAG pipeline to correct transcription errors and produce reliable multi-speaker summaries.</p>
-          </div>
-        </article>
-        <article class="activity">
-          <div class="activity-date">May 2024</div>
-          <div>
-            <h2>Finalist, AI Thailand Hackathon (AI Cooking)</h2>
-            <p>Placed 1st among 157 teams in the opening round on English–Thai machine translation and Thai image captioning. In the final, built a free-form Thai OCR system with a vision-language model and fine-tuned BLIP-2 with SeaLLM using LoRA and distributed training on LANTA A100 GPUs.</p>
-          </div>
-        </article>
-        <article class="activity">
-          <div class="activity-date">Nov 2023</div>
-          <div>
-            <h2>1st Prize Financial Winner, Bangkok AI Hack 2023</h2>
-            <p>Built <a href="https://www.linkedin.com/posts/saksorn_voil%C3%A0-playvest-share-7126772189806149632--dlq/" target="_blank" rel="noreferrer">PlayVest</a>, a generative-AI financial adviser integrated with a simulated trading platform, in nine days at SCB 10X in Bangkok. Combined guardrails, intent classification, retrieval-augmented generation, and text-generation models.</p>
-          </div>
-        </article>
-        <article class="activity">
-          <div class="activity-date">Jul 2023</div>
-          <div>
-            <h2><a href="https://saksornh.itch.io/expand-the-love" target="_blank" rel="noreferrer">Global Open-Source AI Game Jam</a></h2>
-            <p>Built <em>Expand the Love</em>, a visual novel using open-source AI, in two days for the Hugging Face online game jam. Used Stable Diffusion, SRGAN, GPT-4, and Unity, fine-tuning Stable Diffusion to maintain consistent characters, clothing, expressions, and poses.</p>
-          </div>
-        </article>
-        <article class="activity">
-          <div class="activity-date">Jun 2023</div>
-          <div>
-            <h2>1st Prize, Autonomous Anti-Drone System</h2>
-            <p>Built The Dispatcher at AI and Robotics Ventures: an autonomous, air-powered anti-drone system with a detachable net. Developed real-time drone detection, classification, and tracking software running on NVIDIA Jetson Xavier at 60 fps.</p>
-          </div>
-        </article>
-        <article class="activity">
-          <div class="activity-date">Jan–Apr 2022</div>
-          <div>
-            <h2>Gold Medal, Super AI Engineer Season 2</h2>
-            <p>Completed nine hackathons over nine weeks at the AI Applied Level, solving real-world problems across NLP, computer vision, signal processing, robotics, IoT, and data science.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="award-result">1st <small>Prize</small></div>
+        <div class="entry-body">
+          <div class="entry-meta"><img src="assets/bio-logos/typhoon.png" alt=""> Typhoon · <time datetime="2024-06">Jun 2024</time></div>
+          <h3 class="entry-title">Typhoon AI Hackathon 2024</h3>
+          <p>Built MANage In The Middle (MITM), a personalized meeting summarizer and feedback tool, in two days at SCB 10X in Bangkok. Combined ASR with Typhoon 1.5X 70B agents and a hierarchical summarization RAG pipeline to correct transcription errors and produce reliable multi-speaker summaries.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="award-result award-blue award-finalist">Finalist</div>
+        <div class="entry-body">
+          <div class="entry-meta"><time datetime="2024-05">May 2024</time></div>
+          <h3 class="entry-title">AI Thailand Hackathon (AI Cooking)</h3>
+          <p>Placed 1st among 157 teams in the opening round on English–Thai machine translation and Thai image captioning. In the final, built a free-form Thai OCR system with a vision-language model and fine-tuned BLIP-2 with SeaLLM using LoRA and distributed training on LANTA A100 GPUs.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="award-result">1st <small>Prize</small></div>
+        <div class="entry-body">
+          <div class="entry-meta"><img src="assets/talk-logos/scb-10x.png" alt="SCB 10X"> · <time datetime="2023-11">Nov 2023</time></div>
+          <h3 class="entry-title">Financial Winner, Bangkok AI Hack 2023</h3>
+          <p>Built <a href="https://www.linkedin.com/posts/saksorn_voil%C3%A0-playvest-share-7126772189806149632--dlq/" target="_blank" rel="noopener noreferrer">PlayVest</a>, a generative-AI financial adviser integrated with a simulated trading platform, in nine days at SCB 10X in Bangkok. Combined guardrails, intent classification, retrieval-augmented generation, and text-generation models.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <svg class="entry-mark" viewBox="0 0 64 64" aria-hidden="true" fill="none">
+          <path d="M16 17h32c5 0 8 6 9 13l3 13c2 10-8 13-14 6l-6-7H24l-6 7C12 56 2 53 4 43l3-13c1-7 4-13 9-13Z" stroke="currentColor" stroke-width="3" fill="#eef4fc"/>
+          <path d="M14 30h10m-5-5v10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M44 27c-5-6-12 0-5 6l5 4 5-4c7-6 0-12-5-6Z" fill="#c55071"/>
+        </svg>
+        <div class="entry-body">
+          <div class="entry-meta">Hugging Face · <time datetime="2023-07">Jul 2023</time></div>
+          <h3 class="entry-title">Global Open-Source AI Game Jam</h3>
+          <p>Built <em>Expand the Love</em>, a visual novel using open-source AI, in two days for the Hugging Face online game jam. Used Stable Diffusion, SRGAN, GPT-4, and Unity, fine-tuning Stable Diffusion to maintain consistent characters, clothing, expressions, and poses.</p>
+          <div class="entry-links"><a href="https://saksornh.itch.io/expand-the-love" target="_blank" rel="noopener noreferrer">Expand the Love on itch.io</a></div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="award-result">1st <small>Prize</small></div>
+        <div class="entry-body">
+          <div class="entry-meta"><img src="assets/bio-logos/arv.png" alt=""> AI and Robotics Ventures · <time datetime="2023-06">Jun 2023</time></div>
+          <h3 class="entry-title">Autonomous Anti-Drone System</h3>
+          <p>Built The Dispatcher at AI and Robotics Ventures: an autonomous, air-powered anti-drone system with a detachable net. Developed real-time drone detection, classification, and tracking software running on NVIDIA Jetson Xavier at 60 fps.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="award-result">Gold <small>Medal</small></div>
+        <div class="entry-body">
+          <div class="entry-meta"><img src="assets/bio-logos/superai.png" alt=""> Jan–Apr 2022</div>
+          <h3 class="entry-title">Super AI Engineer Season 2</h3>
+          <p>Completed nine hackathons over nine weeks at the AI Applied Level, solving real-world problems across NLP, computer vision, signal processing, robotics, IoT, and data science.</p>
+          <details class="award-details">
+            <summary>9 hackathon results</summary>
             <ul>
               <li>Image Classification — 3rd place; team lead.</li>
               <li>EEG Signal Classification — 3rd place; team lead.</li>
@@ -101,10 +125,10 @@
               <li>Handwritten OCR.</li>
               <li>Predictive Maintenance.</li>
             </ul>
-            <p><a href="https://www.kaggle.com/search?q=Super+AI+Engineer+2021+in%3Acompetitions" target="_blank" rel="noreferrer">Competition listings on Kaggle</a>.</p>
-          </div>
-        </article>
-      </div>
+          </details>
+          <div class="entry-links"><a href="https://www.kaggle.com/search?q=Super+AI+Engineer+2021+in%3Acompetitions" target="_blank" rel="noopener noreferrer">Competition listings on Kaggle</a></div>
+        </div>
+      </article>
     </main>
 
     <footer>© <span id="year">2026</span> Saksorn Ruangtanusak</footer>

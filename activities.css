@@ -1,0 +1,169 @@
+/* Shared only by Awards and Misc. */
+.activities .page-title { margin-bottom: 12px; }
+.activities .page-intro { margin: 0 0 25px; }
+.activities section + section { margin-top: 24px; }
+.activities section > h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+  scroll-margin-top: 24px;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: clamp(110px, 16vw, 140px) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(18px, 3vw, 28px);
+  padding-block: 22px;
+}
+.entry + .entry { border-top: 1px solid #e5e9ee; }
+
+.entry-mark {
+  justify-self: center;
+  margin-top: 10px;
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  border-radius: 10px;
+  color: var(--link);
+}
+.entry-mark-wide { width: 85%; }
+
+.entry-body {
+  color: #41464e;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.entry-meta {
+  color: #4c5d75;
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.entry-meta img {
+  height: 17px;
+  max-width: 48px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 3px;
+}
+.entry-meta time { white-space: nowrap; }
+.entry-title {
+  margin: 4px 0 5px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -.012em;
+  line-height: 1.38;
+  color: var(--text);
+}
+.entry-title :lang(th) { line-height: 1.65; letter-spacing: normal; }
+.entry-body p { margin: 0; }
+.entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.entry-links a::after, .press-list a::after {
+  content: "\00a0↗" / "";
+  font-size: .9em;
+}
+.activities :is(a, summary) { text-underline-offset: .18em; }
+.activities :is(a, summary):focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* The placement is live text, independent of the decorative laurel. */
+.award-result {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: 100%;
+  aspect-ratio: 140 / 92;
+  margin-top: 6px;
+  font-size: clamp(22px, 3.2vw, 28px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  font-weight: 500;
+  text-align: center;
+  color: #956308;
+}
+.award-result::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: .85;
+  -webkit-mask: url("assets/award-laurel.svg") center / contain no-repeat;
+  mask: url("assets/award-laurel.svg") center / contain no-repeat;
+}
+.award-result small {
+  margin-top: 2px;
+  font-size: 13px;
+  letter-spacing: normal;
+}
+.award-blue { color: var(--link); }
+.award-finalist { font-size: clamp(16px, 2.4vw, 20px); }
+.award-details { margin-top: 8px; font-size: 14px; }
+.award-details summary {
+  width: fit-content;
+  color: var(--link);
+  font-weight: 500;
+  cursor: pointer;
+}
+.award-details summary:hover { text-decoration: underline; }
+.award-details ul { padding-left: 20px; margin: 8px 0 12px; }
+.award-details li + li { margin-top: 4px; }
+
+.press-list { font-size: 15px; margin-top: 8px; }
+.press-list li { padding-block: 13px; }
+.press-list li + li { border-top: 1px solid #e5e9ee; }
+
+@media (max-width: 640px) {
+  /* Keep the mark beside the date and title. Give longer text the full width. */
+  .entry {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 7px 14px;
+    padding-block: 20px;
+  }
+  .entry-mark, .award-result {
+    grid-row: 1 / 3;
+    align-self: center;
+    margin-top: 0;
+  }
+  .entry-mark { height: 42px; width: 42px; }
+  .entry-mark-wide { width: 100%; }
+  .award-result { font-size: 17px; }
+  .award-result small { font-size: 11px; }
+  .award-finalist { font-size: 13px; }
+
+  .entry-body { display: contents; }
+  .entry-body > * { grid-column: 1 / -1; margin: 0; }
+  .entry-meta, .entry-title { grid-column: 2; }
+  .entry-meta { align-self: end; }
+  .entry-title { font-size: 17px; }
+  .entry-links { gap: 0 18px; }
+  .entry-links a, .award-details summary { padding-block: 8px; }
+}
+
+@media (max-width: 420px) {
+  .nav {
+    justify-content: space-between;
+    gap: 6px 9px;
+    font-size: 14px;
+  }
+  .nav a { padding-block: 6px; }
+}
+
+@media (max-width: 365px) {
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-items: start;
+    gap: 4px 12px;
+  }
+}

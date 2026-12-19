@@ -25,6 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Google+Sans+Text:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="activities.css">
 </head>
 <body>
   <div class="site">
@@ -40,93 +41,128 @@
       </nav>
     </header>
 
-    <main class="page-copy">
+    <main class="page-copy activities">
       <h2 class="page-title">Misc</h2>
       <p class="page-intro">Selected applied-AI projects and contributions beyond academic publications.</p>
-      <div class="activity-list">
-        <article class="activity">
-          <div class="activity-date">2026</div>
-          <div>
-            <h2><a href="https://www.scbx.com/th/news/cora-ai-analyst/" target="_blank" rel="noreferrer">CORA: AI Analyst for Thai Financial Documents</a></h2>
-            <p>SCBX Launch <a href="https://www.scbx.com/th/news/cora-ai-analyst/" target="_blank" rel="noreferrer">CORA, SCBX's AI analyst for complex Thai financial documents</a>, originated from my research on multi-hop reasoning RAG (<a href="https://arxiv.org/abs/2506.12571" target="_blank" rel="noreferrer">DoTA-RAG</a>), published at the <a href="https://liverag.tii.ae/" target="_blank" rel="noreferrer">SIGIR LiveRAG Workshop</a>.</p>
-          </div>
-        </article>
-        <article class="activity">
-          <div class="activity-date">2026</div>
-          <div>
-            <h2><a href="https://www.scbx.com/th/scbx-exclusive/advertisement-testing/" target="_blank" rel="noreferrer">Using Agent Simulation to Improve Marketing Decision Making</a></h2>
-            <p>Applying simulated customer agents to accelerate advertisement testing and provide reasoning-driven insights.</p>
-          </div>
-        </article>
-        <article class="activity">
-          <div class="activity-date">Stanford HAI</div>
-          <div>
-            <h2><a href="https://hai.stanford.edu/news/scbx-joins-stanford-hai-corporate-affiliate-program" target="_blank" rel="noreferrer">SCBX–Stanford HAI Collaboration</a></h2>
-            <p>Worked with Stanford professors <a href="https://profiles.stanford.edu/michael-bernstein" target="_blank" rel="noreferrer">Michael S. Bernstein</a> and <a href="https://profiles.stanford.edu/jure-leskovec" target="_blank" rel="noreferrer">Jure Leskovec</a> through the Financial Services &amp; AI Corporate Affiliate Program.</p>
-          </div>
-        </article>
-        <article class="activity">
-          <div class="activity-date">2025</div>
-          <div>
-            <h2><a href="https://www.scbx.com/th/news/ai-outlook-2025-vol-2/" target="_blank" rel="noreferrer">SCBX AI Outlook 2025 Vol. 2</a></h2>
-            <p>Co-authored SCBX's report on the shift from model scaling toward reasoning, real-world understanding, and responsible AI.</p>
-          </div>
-        </article>
-        <article class="activity">
-          <div class="activity-date">Community</div>
-          <div>
-            <h2><a href="https://github.com/genai-engineering-thailand" target="_blank" rel="noreferrer">Contributor, GenAI Engineering Thailand</a></h2>
-            <p>Contributed to GenAI Engineering Thailand and shared knowledge about multimodal AI as a guest speaker.</p>
-          </div>
-        </article>
-        <article class="activity">
-          <div class="activity-date">Sep 2020–May 2022</div>
-          <div>
-            <h2>Research Assistant, King Mongkut's University of Technology Thonburi</h2>
-            <p>Performed Monte Carlo neutron-transport simulations and OpenMC neutronic analysis for next-generation boiling water reactors in Bangkok. Co-authored international research on transuranic-waste incineration and reactor design with Prof. Yanin Sukjai.</p>
-          </div>
-        </article>
-        <article class="activity">
-          <div class="activity-date">Jun–Jul 2021</div>
-          <div>
-            <h2>Intern, PTTEP AI and Robotics Ventures (ARV Rovula)</h2>
-            <p>Delivered the best intern project: a digital twin for validating an autonomous underwater vehicle dynamics model against a physical device. Simulated surge, sway, and heave control using Gazebo and ROS 2 to reduce physical testing costs.</p>
-          </div>
-        </article>
-      </div>
 
-      <section class="section" aria-labelledby="writing-heading">
-        <h2 id="writing-heading">Writing</h2>
-        <div class="activity-list">
-        <article class="activity">
-          <div class="activity-date">19 Feb 2026</div>
-          <div>
-            <h3><a href="https://www.scbx.com/th/scbx-exclusive/deceased-ai/" target="_blank" rel="noreferrer" lang="th">เมื่อ AI ทำให้ความคิดถึงกลายเป็นจริง แต่อาจกลายเป็นฝันร้ายได้เช่นกัน</a></h3>
+      <section aria-labelledby="projects-heading">
+        <h3 id="projects-heading">Projects</h3>
+        <article class="entry">
+          <img class="entry-mark" src="assets/bio-logos/scbx-emblem.png" alt="">
+          <div class="entry-body">
+            <div class="entry-meta">SCBX · 2026</div>
+            <h4 class="entry-title">CORA: AI Analyst for Thai Financial Documents</h4>
+            <p>CORA, SCBX's AI analyst for complex Thai financial documents, originated from my research on multi-hop reasoning RAG (DoTA-RAG), published at the SIGIR LiveRAG Workshop.</p>
+            <div class="entry-links">
+              <a href="https://www.scbx.com/th/news/cora-ai-analyst/" target="_blank" rel="noopener noreferrer">SCBX Launch</a>
+              <a href="https://arxiv.org/abs/2506.12571" target="_blank" rel="noopener noreferrer">DoTA-RAG</a>
+              <a href="https://liverag.tii.ae/" target="_blank" rel="noopener noreferrer">SIGIR LiveRAG Workshop</a>
+            </div>
+          </div>
+        </article>
+        <article class="entry">
+          <img class="entry-mark" src="assets/bio-logos/scbx-emblem.png" alt="">
+          <div class="entry-body">
+            <div class="entry-meta">SCBX · 2026</div>
+            <h4 class="entry-title">Using Agent Simulation to Improve Marketing Decision Making</h4>
+            <p>Applying simulated customer agents to accelerate advertisement testing and provide reasoning-driven insights.</p>
+            <div class="entry-links"><a href="https://www.scbx.com/th/scbx-exclusive/advertisement-testing/" target="_blank" rel="noopener noreferrer">SCBX article</a></div>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="collaborations-heading">
+        <h3 id="collaborations-heading">Collaborations and community</h3>
+        <article class="entry">
+          <img class="entry-mark" src="assets/bio-logos/stanford.png" alt="" loading="lazy">
+          <div class="entry-body">
+            <div class="entry-meta">Stanford HAI</div>
+            <h4 class="entry-title">SCBX–Stanford HAI Collaboration</h4>
+            <p>Worked with Stanford professors Michael S. Bernstein and Jure Leskovec through the Financial Services &amp; AI Corporate Affiliate Program.</p>
+            <div class="entry-links">
+              <a href="https://hai.stanford.edu/news/scbx-joins-stanford-hai-corporate-affiliate-program" target="_blank" rel="noopener noreferrer">Stanford HAI</a>
+              <a href="https://profiles.stanford.edu/michael-bernstein" target="_blank" rel="noopener noreferrer">Michael S. Bernstein</a>
+              <a href="https://profiles.stanford.edu/jure-leskovec" target="_blank" rel="noopener noreferrer">Jure Leskovec</a>
+            </div>
+          </div>
+        </article>
+        <article class="entry">
+          <img class="entry-mark" src="assets/talk-logos/genai-engineering-thailand.png" alt="" loading="lazy">
+          <div class="entry-body">
+            <div class="entry-meta">Community</div>
+            <h4 class="entry-title">Contributor, GenAI Engineering Thailand</h4>
+            <p>Contributed to GenAI Engineering Thailand and shared knowledge about multimodal AI as a guest speaker.</p>
+            <div class="entry-links"><a href="https://github.com/genai-engineering-thailand" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="writing-heading">
+        <h3 id="writing-heading">Writing</h3>
+        <article class="entry">
+          <img class="entry-mark" src="assets/bio-logos/scbx-emblem.png" alt="" loading="lazy">
+          <div class="entry-body">
+            <div class="entry-meta">SCBX · 19 Feb 2026</div>
+            <h4 class="entry-title"><a href="https://www.scbx.com/th/scbx-exclusive/deceased-ai/" target="_blank" rel="noopener noreferrer" lang="th">เมื่อ AI ทำให้ความคิดถึงกลายเป็นจริง แต่อาจกลายเป็นฝันร้ายได้เช่นกัน</a></h4>
             <p>Authored an article published by SCBX on AI recreations of deceased loved ones, exploring grief, consent, privacy, and responsible use.</p>
           </div>
         </article>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="certifications-heading">
-        <h2 id="certifications-heading">Certifications</h2>
-        <div class="activity-list">
-        <article class="activity">
-          <div class="activity-date">Jan 2021</div>
-          <div>
-            <h3><a href="https://cv.virtualtester.com/qr/?b=SLDWRKS&amp;i=C-6RWCFQZ75A" target="_blank" rel="noreferrer">SOLIDWORKS Professional — Mechanical Design (CSWP)</a></h3>
-            <p>Professional certification in mechanical design using SOLIDWORKS.</p>
+        <article class="entry">
+          <img class="entry-mark" src="assets/bio-logos/scbx-emblem.png" alt="" loading="lazy">
+          <div class="entry-body">
+            <div class="entry-meta">SCBX · 2025</div>
+            <h4 class="entry-title">SCBX AI Outlook 2025 Vol. 2</h4>
+            <p>Co-authored SCBX's report on the shift from model scaling toward reasoning, real-world understanding, and responsible AI.</p>
+            <div class="entry-links"><a href="https://www.scbx.com/th/news/ai-outlook-2025-vol-2/" target="_blank" rel="noopener noreferrer">SCBX report</a></div>
           </div>
         </article>
-        </div>
       </section>
 
-      <section class="section" aria-labelledby="featured-heading">
-        <h2 id="featured-heading">Featured on</h2>
-        <ul class="simple-list featured-list">
-          <li><a href="https://investor.scbx.com/en/document/viewer/187381/annual-report-2025-form-56-1-one-report" target="_blank" rel="noreferrer">SCBX: Annual Report 2025 (Form 56-1 One Report)</a> — recognition of the SIGIR 2025 LiveRAG result (p. 19).</li>
-          <li><a href="https://techsauce.co/news/scb-10x-typhoon-a-star-ai-research-acl-2025" target="_blank" rel="noreferrer">Techsauce: Typhoon's A* AI research collaborations at ACL 2025</a></li>
-          <li><a href="https://techsauce.co/news/scbx-wins-5th-acm-sigir-2025-rag-competition" target="_blank" rel="noreferrer">Techsauce: SCBX places 5th in the ACM SIGIR 2025 LiveRAG Challenge</a></li>
+      <section aria-labelledby="roles-heading">
+        <h3 id="roles-heading">Earlier roles</h3>
+        <article class="entry">
+          <img class="entry-mark entry-mark-wide" src="assets/pub-media/openmc-logo.png" alt="" loading="lazy">
+          <div class="entry-body">
+            <div class="entry-meta">Sep 2020–May 2022</div>
+            <h4 class="entry-title">Research Assistant, King Mongkut's University of Technology Thonburi</h4>
+            <p>Performed Monte Carlo neutron-transport simulations and OpenMC neutronic analysis for next-generation boiling water reactors in Bangkok. Co-authored international research on transuranic-waste incineration and reactor design with Prof. Yanin Sukjai.</p>
+          </div>
+        </article>
+        <article class="entry">
+          <img class="entry-mark" src="assets/bio-logos/arv.png" alt="" loading="lazy">
+          <div class="entry-body">
+            <div class="entry-meta">Jun–Jul 2021</div>
+            <h4 class="entry-title">Intern, PTTEP AI and Robotics Ventures (ARV Rovula)</h4>
+            <p>Delivered the best intern project: a digital twin for validating an autonomous underwater vehicle dynamics model against a physical device. Simulated surge, sway, and heave control using Gazebo and ROS 2 to reduce physical testing costs.</p>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="certifications-heading">
+        <h3 id="certifications-heading">Certifications</h3>
+        <article class="entry">
+          <svg class="entry-mark" viewBox="0 0 64 64" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+            <path d="M30 48H9a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4h46a4 4 0 0 1 4 4v28" fill="#f3f7fc"/>
+            <path d="M16 21h31M16 30h12M16 38h8"/>
+            <path d="m37 45-2 14 9-5 9 5-2-14" fill="#eef4fc"/>
+            <circle cx="44" cy="39" r="10" fill="#fff"/>
+            <path d="m40 39 3 3 5-6"/>
+          </svg>
+          <div class="entry-body">
+            <div class="entry-meta">Jan 2021</div>
+            <h4 class="entry-title">SOLIDWORKS Professional — Mechanical Design (CSWP)</h4>
+            <p>Professional certification in mechanical design using SOLIDWORKS.</p>
+            <div class="entry-links"><a href="https://cv.virtualtester.com/qr/?b=SLDWRKS&amp;i=C-6RWCFQZ75A" target="_blank" rel="noopener noreferrer">Verify certification</a></div>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="featured-heading">
+        <h3 id="featured-heading">Featured on</h3>
+        <ul class="simple-list press-list">
+          <li><a href="https://investor.scbx.com/en/document/viewer/187381/annual-report-2025-form-56-1-one-report" target="_blank" rel="noopener noreferrer">SCBX: Annual Report 2025 (Form 56-1 One Report)</a> — recognition of the SIGIR 2025 LiveRAG result (p. 19).</li>
+          <li><a href="https://techsauce.co/news/scb-10x-typhoon-a-star-ai-research-acl-2025" target="_blank" rel="noopener noreferrer">Techsauce: Typhoon's A* AI research collaborations at ACL 2025</a></li>
+          <li><a href="https://techsauce.co/news/scbx-wins-5th-acm-sigir-2025-rag-competition" target="_blank" rel="noopener noreferrer">Techsauce: SCBX places 5th in the ACM SIGIR 2025 LiveRAG Challenge</a></li>
         </ul>
       </section>
     </main>
