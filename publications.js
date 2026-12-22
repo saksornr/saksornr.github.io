@@ -145,7 +145,7 @@
     const card = e.target.closest?.('.publication.front');
     if (card?.classList.contains('tall')) { // let a tall paper scroll to its end first
       const room = e.deltaY > 0 ? card.scrollHeight - card.clientHeight - card.scrollTop : card.scrollTop;
-      if (room > 1) { wheel = 0; return; }
+      if (room > 8) { wheel = 0; return; }
     }
     e.preventDefault();
     if (e.timeStamp - rested > 260) wheel = 0;
@@ -153,8 +153,20 @@
     wheel += e.deltaY;
     if (Math.abs(wheel) > 70) { go(goal + (wheel > 0 ? 1 : -1)); wheel = 0; }
   }, { passive: false });
-  let grab = null;
-  space.addEventListener('pointerdown', e => { grab = e.clientY; });
-  space.addEventListener('pointercancel', () => { grab = null; });
-  space.addEventListener('pointerup', e => { if (grab !== null && Math.abs(e.clientY - grab) > 50) go(goal + (e.clientY < grab ? 1 : -1)); grab = null; });
+  let grab = null; // a swipe turns the page, unless a tall paper still has room to scroll that way
+  space.addEventListener('touchstart', e => {
+    const card = papers[goal], tall = card.classList.contains('tall') && card.contains(e.target);
+    grab = e.touches.length > 1 ? null : {
+      y: e.touches[0].clientY,
+      above: tall ? card.scrollTop : 0,
+      below: tall ? card.scrollHeight - card.clientHeight - card.scrollTop : 0
+    };
+  }, { passive: true });
+  space.addEventListener('touchcancel', () => { grab = null; });
+  space.addEventListener('touchend', e => {
+    if (!grab) return;
+    const up = grab.y - e.changedTouches[0].clientY;
+    if (Math.abs(up) > 50 && (up > 0 ? grab.below : grab.above) <= 8) go(goal + (up > 0 ? 1 : -1));
+    grab = null;
+  });
 }

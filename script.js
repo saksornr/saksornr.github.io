@@ -42,6 +42,7 @@
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
   addEventListener('tonechange', queue);
+  new ResizeObserver(queue).observe(document.body);
   retone();
 
   // Chromium can bend what lies behind the glass. Elsewhere it stays frosted.
@@ -70,5 +71,35 @@
         <feDisplacementMap in="SourceGraphic" in2="map" scale="46" xChannelSelector="R" yChannelSelector="G"/>
       </filter></svg>`);
     nav.classList.add('is-liquid');
+  }
+
+  // Quick Look for "Enlarge" links. With a modifier key, or without script, they open as files.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pictures = document.querySelectorAll('.entry figure > a[href]');
+  if (pictures.length) {
+    const look = document.createElement('dialog');
+    look.className = 'look';
+    look.innerHTML = '<img alt=""><button type="button" aria-label="Close">✕</button>';
+    document.body.append(look);
+    const big = look.querySelector('img');
+    let small = null;
+    const move = (from, to, change) => {
+      if (!document.startViewTransition || still) return change();
+      from.style.viewTransitionName = 'look';
+      const run = document.startViewTransition(() => { from.style.viewTransitionName = ''; to.style.viewTransitionName = 'look'; change(); });
+      run.finished.finally(() => { to.style.viewTransitionName = ''; });
+    };
+    for (const link of pictures) link.addEventListener('click', async e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      small = link.querySelector('img');
+      big.src = link.href;
+      big.alt = small.alt;
+      await big.decode().catch(() => {});
+      move(small, big, () => look.showModal());
+    });
+    const shut = () => move(big, small, () => look.close());
+    look.addEventListener('click', shut);
+    look.addEventListener('cancel', e => { e.preventDefault(); shut(); });
   }
 }

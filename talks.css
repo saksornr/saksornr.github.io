@@ -8,13 +8,11 @@
 .flow:active { cursor: grabbing; }
 .flow-track { position: absolute; inset: 0 0 auto; height: 100%; perspective: 900px; perspective-origin: 50% 42%; }
 .cover {
-  --w: min(clamp(250px, 40svh, 440px) * 1.5, 74vw);
   position: absolute;
   left: 50%;
   top: 7%;
-  width: var(--w);
-  aspect-ratio: 3 / 2;
-  margin-left: calc(var(--w) / -2);
+  height: min(clamp(210px, 39svh, 420px), 44vw);
+  aspect-ratio: var(--ratio, 1.5);
   padding: 0;
   border: 0;
   background: #17171a;
@@ -42,7 +40,7 @@
 .engagement { display: flex; flex-direction: column; border-radius: var(--radius); background: var(--mist); overflow: clip; scroll-margin-top: 92px; }
 .engagement.found { animation: found 1.6s var(--out); }
 @keyframes found { 0%, 40% { box-shadow: 0 0 0 4px var(--blue); } 100% { box-shadow: 0 0 0 4px transparent; } }
-.engagement-figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.engagement-figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .engagement-figure figcaption { padding: 10px 24px 0; font-size: 12px; }
 #hyper-personalization img { object-position: 50% 76%; }
 #alumni-spotlight .engagement-figure img { object-position: 50% 40%; }
@@ -60,7 +58,7 @@
 .engagement-logos img { display: block; width: auto; height: auto; max-width: 64px; max-height: 20px; mix-blend-mode: multiply; }
 .engagement-logos svg { mix-blend-mode: multiply; }
 .engagement-event-label { min-width: 0; }
-.engagement-panelists summary { width: fit-content; padding-block: 6px; color: var(--link); font-weight: 500; cursor: pointer; }
+.engagement-panelists summary { width: fit-content; padding-block: 6px; }
 .engagement-panelists ul { padding-left: 18px; font-size: 14px; }
 .engagement-panelists li + li { margin-top: 5px; }
 .engagement-resources { display: flex; flex-wrap: wrap; gap: 0 18px; margin: auto 0 0; padding: 4px 0 0; list-style: none; }
@@ -69,7 +67,6 @@
 @media (max-width: 860px) {
   .show .opening { padding-top: 96px; }
   .flow { height: clamp(300px, 48svh, 420px); }
-  .cover { --w: min(calc(clamp(190px, 30svh, 300px) * 1.35), 66vw); aspect-ratio: 4 / 3; }
   .engagement-jump { font-size: 14px; }
   .engagement-jump a { padding: 0 12px; }
 }

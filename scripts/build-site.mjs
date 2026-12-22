@@ -9,7 +9,8 @@ const outputDir = resolve(siteDir, 'dist');
 const previewPath = 'assets/about-page-social-preview.png';
 const publicPreviewUrl = `https://www.saksorn.com/${previewPath}`;
 const renderOrigin = 'http://homepage-preview.test';
-const viewport = { width: 2048, height: 1020 };
+const viewport = { width: 1536, height: 765 };
+const deviceScaleFactor = 4 / 3; // 2048 x 1020
 
 async function copySite() {
   await rm(outputDir, { recursive: true, force: true });
@@ -31,7 +32,7 @@ async function launchBrowser() {
 
   const { default: linuxChromium } = await import('@sparticuz/chromium');
   return chromium.launch({
-    args: linuxChromium.args,
+    args: [...linuxChromium.args, '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
     executablePath: await linuxChromium.executablePath(),
   });
 }
@@ -39,7 +40,8 @@ async function launchBrowser() {
 async function renderPreview() {
   const browser = await launchBrowser();
   try {
-    const page = await browser.newPage({ viewport, colorScheme: 'light' });
+    // Reduced motion draws the hero's finished frame at once, so previews are repeatable.
+    const page = await browser.newPage({ viewport, deviceScaleFactor, colorScheme: 'light', reducedMotion: 'reduce' });
     await page.route(`${renderOrigin}/**`, async route => {
       const { pathname } = new URL(route.request().url());
       const path = resolve(outputDir, `.${decodeURIComponent(pathname)}`, ...(pathname.endsWith('/') ? ['index.html'] : []));
@@ -53,27 +55,10 @@ async function renderPreview() {
     });
     await page.goto(renderOrigin, { waitUntil: 'load' });
 
-    const aboutBounds = await page.evaluate(async () => {
-      await document.fonts.ready;
-      const site = document.querySelector('.site');
-      const lastParagraph = document.querySelector('.about-copy > p:last-of-type');
-      const profile = document.querySelector('.about-grid > aside');
-      if (!site || !lastParagraph) return null;
-
-      return {
-        width: site.getBoundingClientRect().width,
-        bottom: Math.max(lastParagraph.getBoundingClientRect().bottom, profile?.getBoundingClientRect().bottom ?? 0),
-      };
-    });
-    if (aboutBounds) {
-      const zoom = Math.min(viewport.width / (aboutBounds.width + 120), viewport.height / (aboutBounds.bottom + 26));
-      await page.addStyleTag({
-        content: `
-          .site { zoom: ${zoom}; }
-          .about-copy > .section, footer { visibility: hidden; }
-        `,
-      });
-    }
+    // The dot portrait needs WebGL. Without it the hero shows the photo, which is a fine preview too.
+    await page.waitForFunction(() => document.documentElement.dataset.field === 'ready', null, { timeout: 20000 });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(800);
 
     return await page.screenshot({ animations: 'disabled', type: 'png' });
   } finally {

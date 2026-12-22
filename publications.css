@@ -88,6 +88,7 @@
 .tm .publication::after { content: attr(data-year); position: absolute; top: 9px; left: 0; right: 0; text-align: center; color: #6e6e73; font-size: 13px; font-weight: 600; pointer-events: none; }
 .tm .publication:not(.front) { cursor: pointer; }
 .tm .publication:not(.front) > * { pointer-events: none; }
+.tm .publication { touch-action: none; }
 .tm .publication.tall { touch-action: pan-y; }
 .tm .pub-visual { background: var(--mist); }
 

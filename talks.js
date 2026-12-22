@@ -26,7 +26,7 @@
     img.loading = 'lazy';
     img.decoding = 'async';
     img.src = source.src;
-    img.style.objectPosition = getComputedStyle(source).objectPosition;
+    b.style.setProperty('--ratio', Math.min(1.8, source.getAttribute('width') / source.getAttribute('height')));
     b.append(img);
     track.append(b);
     return { b, card };
@@ -45,10 +45,10 @@
       at += speed * dt;
       if (still || (Math.abs(goal - at) < .001 && Math.abs(speed) < .01)) { at = goal; speed = 0; }
     }
-    const w = covers[0].b.offsetWidth || 400;
+    const w = covers[0].b.offsetHeight * 1.5 || 400;
     shown.forEach(({ b }, i) => {
       const d = i - at, side = Math.max(-1, Math.min(1, d)), away = Math.abs(d);
-      b.style.transform = `translate3d(${side * w * .62 + (d - side) * w * .2}px, 0, ${-Math.min(1, away) * w * .42}px) rotateY(${-side * 62}deg)`;
+      b.style.transform = `translateX(-50%) translate3d(${side * w * .62 + (d - side) * w * .2}px, 0, ${-Math.min(1, away) * w * .42}px) rotateY(${-side * 62}deg)`;
       b.style.zIndex = 200 - Math.round(away * 4);
       b.style.visibility = away > 9 ? 'hidden' : '';
       b.style.filter = away > .02 ? `brightness(${(1 - Math.min(1, away) * .38).toFixed(2)})` : '';
@@ -93,7 +93,7 @@
   });
   addEventListener('pointermove', e => {
     if (!drag) return;
-    const w = covers[0].b.offsetWidth * .5;
+    const w = covers[0].b.offsetHeight * .75;
     drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.x));
     if (drag.moved < 6) return;
     drag.v = (drag.last - e.clientX) / w / Math.max(.008, (e.timeStamp - drag.t) / 1000);
@@ -139,8 +139,8 @@
     for (const { b, card } of covers) b.hidden = card.hidden;
     shown = covers.filter(({ card }) => !card.hidden);
     const target = shown.findIndex(({ card }) => card.id === hash);
-    goal = target >= 0 ? target : 0;
-    at = still ? goal : Math.min(last(), goal + 5); // the covers flick in
+    goal = target >= 0 ? target : Math.min(3, last() >> 1);
+    at = still ? goal : Math.min(last(), goal + 6); // the covers flick in
     speed = 0;
     named = -1;
     wake();

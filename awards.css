@@ -1,0 +1,56 @@
+/* Awards: a case of enamel medals, then the story behind each one. */
+.case { color: #f5f5f7; background: #000; padding-bottom: clamp(48px, 9vh, 100px); overflow: clip; }
+.case .opening { padding-bottom: clamp(16px, 4vh, 44px); }
+.medals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(30px, 6vh, 60px) clamp(12px, 3vw, 44px); }
+.medals[hidden] { display: none; }
+.medal { display: grid; justify-items: center; align-content: start; gap: 20px; color: inherit; text-align: center; perspective: 900px; -webkit-user-select: none; user-select: none; }
+.medal:hover { text-decoration: none; }
+.medal:focus-visible { outline-offset: 10px; border-radius: 20px; }
+.medal b { display: block; max-width: 15em; font-size: 16px; font-weight: 600; line-height: 1.25; letter-spacing: -.018em; text-wrap: balance; }
+.medal small { display: block; margin-top: 3px; color: #a1a1a6; font-size: 14px; }
+.coin { position: relative; width: min(100%, 220px); aspect-ratio: 1; transform-style: preserve-3d; touch-action: pan-y; cursor: grab; will-change: transform; }
+.coin:active { cursor: grabbing; }
+.coin > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.coin svg { display: block; width: 100%; height: 100%; }
+.coin .back, .coin.flip .front, .coin.flip .shine { visibility: hidden; } /* set by script: engines disagree on backface-visibility here */
+.coin.flip .back { visibility: visible; }
+.coin text { font-family: var(--display); font-weight: 700; text-anchor: middle; }
+.shine {
+  background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / .1) 42%, rgb(255 255 255 / .85) 50%, rgb(255 255 255 / .1) 58%, transparent 62%) calc(var(--shine, 0) * 1%) 0 / 340% 100% no-repeat;
+  mix-blend-mode: soft-light;
+}
+.floor { width: 58%; height: 12px; margin-top: -4px; border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent); opacity: .7; }
+@media (max-width: 860px) {
+  .case .opening { padding-top: 96px; }
+  .medals { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 14px; }
+  .coin { width: min(100%, 158px); }
+  .medal { gap: 14px; }
+  .medal b { font-size: 15px; }
+}
+
+.entries { display: grid; gap: clamp(64px, 12vh, 130px); padding-top: clamp(64px, 12vh, 130px); }
+.entry { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 20px clamp(28px, 5vw, 84px); }
+.entry:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.entry:nth-child(even) figure { order: 2; }
+.entry figure > a { border-radius: var(--radius); }
+.entry figure > a img { transition: scale 1s var(--out); }
+.entry figure > a:hover img { scale: 1.025; }
+#cpdc-2025 figure > a { padding: 5%; background: var(--mist); }
+#cpdc-2025 figure > a img { mix-blend-mode: multiply; }
+.entry-diagram { display: grid; place-items: center; align-content: center; min-height: 340px; padding: 24px; border-radius: var(--radius); background: var(--mist); }
+.entry .entry-diagram img { width: auto; height: 190px; mix-blend-mode: multiply; }
+.award-result { font: 600 clamp(38px, 4.4vw, 64px)/1 var(--display); letter-spacing: -.045em; color: #9a6700; }
+.award-result small { font-size: .46em; letter-spacing: -.03em; font-weight: 600; }
+.award-blue { color: var(--blue); }
+.entry-meta { margin-top: 14px; }
+.entry-title { margin-top: 10px; font-size: clamp(24px, 2.3vw, 34px); }
+.entry-body p { margin-top: 12px; line-height: 1.5; text-wrap: pretty; }
+.award-details { margin-top: 12px; font-size: 16px; }
+.award-details ul { margin-top: 10px; padding-left: 20px; }
+.award-details li + li { margin-top: 5px; }
+@media (max-width: 760px) {
+  .entry, .entry:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+  .entry:nth-child(even) figure { order: 0; }
+  .entry-diagram { min-height: 230px; }
+  .entry .entry-diagram img { height: 140px; }
+}

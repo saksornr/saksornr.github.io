@@ -23,31 +23,33 @@
   <title>Misc — Saksorn Ruangtanusak</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Google+Sans+Text:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Noto+Sans+Thai:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="activities.css">
+  <link rel="stylesheet" href="misc.css">
 </head>
-<body>
-  <div class="site">
-    <header>
-      <h1 class="site-name"><a href="index.html">Saksorn Ruangtanusak</a></h1>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="index.html">About</a>
-        <a href="publications.html">Publications</a>
-        <a href="talks.html">Teaching</a>
-        <a href="awards.html">Awards</a>
-        <a href="misc.html" aria-current="page">Misc</a>
-        <a href="/skills/">Skills</a>
-      </nav>
-    </header>
+<body class="misc">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="mark glass" href="index.html"><img src="/assets/previews/avatar.webp" width="72" height="71" alt="">Saksorn Ruangtanusak</a>
+    <nav class="nav glass" aria-label="Main navigation">
+      <a href="index.html"><svg aria-hidden="true"><use href="/assets/icons.svg#about"/></svg><span>About</span></a>
+      <a href="publications.html"><svg aria-hidden="true"><use href="/assets/icons.svg#publications"/></svg><span>Publications</span></a>
+      <a href="talks.html"><svg aria-hidden="true"><use href="/assets/icons.svg#teaching"/></svg><span>Teaching</span></a>
+      <a href="awards.html"><svg aria-hidden="true"><use href="/assets/icons.svg#awards"/></svg><span>Awards</span></a>
+      <a href="misc.html" aria-current="page"><i class="lens"></i><svg aria-hidden="true"><use href="/assets/icons.svg#misc"/></svg><span>Misc</span></a>
+      <a href="/skills/"><svg aria-hidden="true"><use href="/assets/icons.svg#skills"/></svg><span>Skills</span></a>
+    </nav>
+  </header>
 
-    <main class="activities">
-      <h2 class="page-title">Misc</h2>
-      <p class="page-intro">Applied AI, <a href="#directory">web projects</a>, and contributions beyond academic publications.</p>
-
+  <main id="main" class="wrap">
+    <div class="opening">
+      <h1>Misc</h1>
+      <p>Applied AI, <a href="#directory">web projects</a>, and contributions beyond academic publications.</p>
+    </div>
       <section aria-labelledby="projects-heading">
-        <h3 id="projects-heading">Projects</h3>
-        <article class="entry">
+        <h2 id="projects-heading">Projects</h2>
+        <div class="pair">
+        <article class="entry rise">
           <figure>
             <a href="assets/activities/cora-launch.webp" target="_blank" rel="noopener" aria-label="Enlarge the CORA launch graphic">
               <img src="assets/activities/cora-launch.webp" width="1200" height="799" alt="SCBX launches CORA, its in-house AI analyst for Thai financial documents." fetchpriority="high" decoding="async">
@@ -60,7 +62,7 @@
                 <img class="logo-scbx" src="assets/bio-logos/scbx.png" width="148" height="72" alt="SCBX">
                 <span class="entry-date">2026</span>
               </div>
-              <h4 class="entry-title">CORA: AI Analyst for Thai Financial Documents</h4>
+              <h3 class="entry-title">CORA: AI Analyst for Thai Financial Documents</h3>
             </div>
             <p>CORA, SCBX's AI analyst for complex Thai financial documents, originated from my research on multi-hop reasoning RAG (DoTA-RAG), published at the SIGIR LiveRAG Workshop.</p>
             <div class="entry-links">
@@ -70,7 +72,7 @@
             </div>
           </div>
         </article>
-        <article class="entry">
+        <article class="entry rise">
           <figure>
             <a href="assets/activities/ad-testing.webp" target="_blank" rel="noopener" aria-label="Enlarge the ad testing illustration">
               <img src="assets/activities/ad-testing.webp" width="900" height="602" alt="Article illustration of a phone displaying ads alongside campaign metrics." loading="lazy" decoding="async">
@@ -84,17 +86,21 @@
                 <img class="logo-hai" src="assets/activities/stanford-hai.svg" width="238" height="54" alt="Stanford HAI">
                 <span class="entry-date">2026</span>
               </div>
-              <h4 class="entry-title">Using Agent Simulation to Improve Marketing Decision Making</h4>
+              <h3 class="entry-title">Using Agent Simulation to Improve Marketing Decision Making</h3>
             </div>
             <p>Applying simulated customer agents to accelerate advertisement testing and provide reasoning-driven insights.</p>
             <div class="entry-links"><a href="https://www.scbx.com/th/scbx-exclusive/advertisement-testing/" target="_blank" rel="noopener noreferrer">SCBX article</a></div>
           </div>
         </article>
+        </div>
       </section>
 
-      <section id="directory" aria-labelledby="directory-heading">
-        <h3 id="directory-heading">Web projects</h3>
-        <h4>Research and AI</h4>
+      <section id="directory" class="directory" aria-labelledby="directory-heading">
+        <h2 id="directory-heading">Web projects</h2>
+        <div class="desk" hidden></div>
+        <div class="shelves">
+        <div class="shelf">
+        <h3>Research and AI</h3>
         <ul class="simple-list web-projects">
           <li>
             <a href="https://emnlp-paper-atlas.saksorn.com/" target="_blank" rel="noopener noreferrer">
@@ -157,7 +163,9 @@
             <p>Collect speech recordings one prompt at a time. Sign-in required.</p>
           </li>
         </ul>
-        <h4>Maps and interactive experiences</h4>
+        </div>
+        <div class="shelf">
+        <h3>Maps and interactive experiences</h3>
         <ul class="simple-list web-projects">
           <li>
             <a href="https://thaiciv.saksorn.com/" target="_blank" rel="noopener noreferrer">
@@ -190,7 +198,9 @@
             <p>Find exhibitors with similar products at Techsauce Global Summit 2026.</p>
           </li>
         </ul>
-        <h4>Tools and apps</h4>
+        </div>
+        <div class="shelf">
+        <h3>Tools and apps</h3>
         <ul class="simple-list web-projects">
           <li>
             <a href="https://draftmark-virid.vercel.app/" target="_blank" rel="noopener noreferrer">
@@ -243,11 +253,14 @@
             <p>On-device AI shopping agents that prepare grocery carts for review.</p>
           </li>
         </ul>
+        </div>
+        </div>
       </section>
 
       <section aria-labelledby="collaborations-heading">
-        <h3 id="collaborations-heading">Collaborations and community</h3>
-        <article class="entry">
+        <h2 id="collaborations-heading">Collaborations and community</h2>
+        <div class="pair">
+        <article class="entry rise">
           <figure>
             <a href="assets/activities/stanford-campus.webp" target="_blank" rel="noopener" aria-label="Enlarge the Stanford campus photo">
               <img src="assets/activities/stanford-campus-preview.webp" width="1000" height="462" alt="Palm trees frame Stanford University’s Main Quad and Memorial Church." loading="lazy" decoding="async">
@@ -260,7 +273,7 @@
                 <img class="logo-hai" src="assets/activities/stanford-hai.svg" width="238" height="54" alt="Stanford HAI">
                 <img class="logo-scbx" src="assets/bio-logos/scbx.png" width="148" height="72" alt="SCBX">
               </div>
-              <h4 class="entry-title">SCBX–Stanford HAI Collaboration</h4>
+              <h3 class="entry-title">SCBX–Stanford HAI Collaboration</h3>
             </div>
             <p>Worked with Stanford professors Michael S. Bernstein and Jure Leskovec through the Financial Services &amp; AI Corporate Affiliate Program.</p>
             <div class="entry-links">
@@ -270,7 +283,7 @@
             </div>
           </div>
         </article>
-        <article class="entry">
+        <article class="entry rise">
           <figure>
             <a href="assets/talk-media/genai-thailand.webp" target="_blank" rel="noopener" aria-label="Enlarge the GenAI Engineering Thailand talk thumbnail">
               <img src="assets/talk-media/genai-thailand.webp" width="480" height="270" alt="Saksorn Ruangtanusak on the cover of the Binding Language-Image talk." loading="lazy" decoding="async">
@@ -283,17 +296,19 @@
                 <img class="logo-genai" src="assets/talk-logos/genai-engineering-thailand.png" width="90" height="90" alt="GenAI Engineering Thailand">
                 <span class="entry-date">Community</span>
               </div>
-              <h4 class="entry-title">Contributor, GenAI Engineering Thailand</h4>
+              <h3 class="entry-title">Contributor, GenAI Engineering Thailand</h3>
             </div>
             <p>Contributed to GenAI Engineering Thailand and shared knowledge about multimodal AI as a guest speaker.</p>
             <div class="entry-links"><a href="https://github.com/genai-engineering-thailand" target="_blank" rel="noopener noreferrer">GitHub</a></div>
           </div>
         </article>
+        </div>
       </section>
 
       <section aria-labelledby="writing-heading">
-        <h3 id="writing-heading">Writing</h3>
-        <article class="entry">
+        <h2 id="writing-heading">Writing</h2>
+        <div class="pair">
+        <article class="entry rise">
           <figure>
             <a href="assets/activities/digital-memory.webp" target="_blank" rel="noopener" aria-label="Enlarge the digital memory illustration">
               <img src="assets/activities/digital-memory.webp" width="900" height="600" alt="A person looking at a digital image of a loved one on a billboard." loading="lazy" decoding="async">
@@ -307,12 +322,12 @@
                 <img class="logo-datax" src="assets/activities/datax.jpg" width="192" height="192" alt="DataX">
                 <span class="entry-date">19 Feb 2026</span>
               </div>
-              <h4 class="entry-title"><a href="https://www.scbx.com/th/scbx-exclusive/deceased-ai/" target="_blank" rel="noopener noreferrer" lang="th">เมื่อ AI ทำให้ความคิดถึงกลายเป็นจริง แต่อาจกลายเป็นฝันร้ายได้เช่นกัน</a></h4>
+              <h3 class="entry-title"><a href="https://www.scbx.com/th/scbx-exclusive/deceased-ai/" target="_blank" rel="noopener noreferrer" lang="th">เมื่อ AI ทำให้ความคิดถึงกลายเป็นจริง แต่อาจกลายเป็นฝันร้ายได้เช่นกัน</a></h3>
             </div>
             <p>Authored an article published by SCBX on AI recreations of deceased loved ones, exploring grief, consent, privacy, and responsible use.</p>
           </div>
         </article>
-        <article class="entry">
+        <article class="entry rise">
           <figure>
             <a href="assets/activities/ai-outlook.webp" target="_blank" rel="noopener" aria-label="Enlarge the AI Outlook launch photo">
               <img src="assets/activities/ai-outlook.webp" width="900" height="600" alt="Three people at the launch of SCBX AI Outlook 2025 Volume 2." loading="lazy" decoding="async">
@@ -325,17 +340,19 @@
                 <img class="logo-scbx" src="assets/bio-logos/scbx.png" width="148" height="72" alt="SCBX">
                 <span class="entry-date">2025</span>
               </div>
-              <h4 class="entry-title">SCBX AI Outlook 2025 Vol. 2</h4>
+              <h3 class="entry-title">SCBX AI Outlook 2025 Vol. 2</h3>
             </div>
             <p>Co-authored SCBX's report on the shift from model scaling toward reasoning, real-world understanding, and responsible AI.</p>
             <div class="entry-links"><a href="https://www.scbx.com/th/news/ai-outlook-2025-vol-2/" target="_blank" rel="noopener noreferrer">SCBX report</a></div>
           </div>
         </article>
+        </div>
       </section>
 
       <section aria-labelledby="roles-heading">
-        <h3 id="roles-heading">Earlier roles</h3>
-        <article class="entry">
+        <h2 id="roles-heading">Earlier roles</h2>
+        <div class="pair">
+        <article class="entry rise">
           <figure class="entry-diagram">
             <a href="assets/pub-media/rbwr-selected.webp" target="_blank" rel="noopener" aria-label="Enlarge the fuel assembly diagram">
               <img src="assets/pub-media/rbwr-selected.webp" width="360" height="360" alt="Annotated illustration of a reduced moderation boiling water reactor fuel assembly." loading="lazy" decoding="async">
@@ -349,12 +366,12 @@
                 <img class="logo-openmc" src="assets/pub-media/openmc-logo.png" width="430" height="98" alt="OpenMC">
                 <span class="entry-date">Sep 2020–May 2022</span>
               </div>
-              <h4 class="entry-title">Research Assistant, King Mongkut's University of Technology Thonburi</h4>
+              <h3 class="entry-title">Research Assistant, King Mongkut's University of Technology Thonburi</h3>
             </div>
             <p>Performed Monte Carlo neutron-transport simulations and OpenMC neutronic analysis for next-generation boiling water reactors in Bangkok. Co-authored international research on transuranic-waste incineration and reactor design with Prof. Yanin Sukjai.</p>
           </div>
         </article>
-        <article class="entry">
+        <article class="entry rise">
           <figure>
             <a href="assets/activities/rovula.webp" target="_blank" rel="noopener" aria-label="Enlarge the Rovula Xplorer photo">
               <img src="assets/activities/rovula.webp" width="900" height="507" alt="Rovula’s yellow Xplorer submersible during an underwater dive." loading="lazy" decoding="async">
@@ -369,16 +386,18 @@
                 <img class="logo-rovula" src="assets/activities/rovula.svg" width="64" height="64" alt="Rovula">
                 <span class="entry-date">Jun–Jul 2021</span>
               </div>
-              <h4 class="entry-title">Intern, PTTEP AI and Robotics Ventures (ARV Rovula)</h4>
+              <h3 class="entry-title">Intern, PTTEP AI and Robotics Ventures (ARV Rovula)</h3>
             </div>
             <p>Delivered the best intern project: a digital twin for validating an autonomous underwater vehicle dynamics model against a physical device. Simulated surge, sway, and heave control using Gazebo and ROS 2 to reduce physical testing costs.</p>
           </div>
         </article>
+        </div>
       </section>
 
       <section aria-labelledby="certifications-heading">
-        <h3 id="certifications-heading">Certifications</h3>
-        <article class="entry">
+        <h2 id="certifications-heading">Certifications</h2>
+        <div class="pair">
+        <article class="entry rise">
           <figure class="entry-diagram">
             <a href="assets/activities/cswp.webp" target="_blank" rel="noopener" aria-label="Enlarge the SOLIDWORKS certification badge">
               <img src="assets/activities/cswp.webp" width="360" height="360" alt="Dassault Systèmes Certified SOLIDWORKS Design Professional badge." loading="lazy" decoding="async">
@@ -391,26 +410,37 @@
                 <img class="logo-solidworks" src="assets/activities/solidworks.png" width="538" height="100" alt="SOLIDWORKS">
                 <span class="entry-date">Jan 2021</span>
               </div>
-              <h4 class="entry-title">SOLIDWORKS Professional — Mechanical Design (CSWP)</h4>
+              <h3 class="entry-title">SOLIDWORKS Professional — Mechanical Design (CSWP)</h3>
             </div>
             <p>Professional certification in mechanical design using SOLIDWORKS.</p>
             <div class="entry-links"><a href="https://cv.virtualtester.com/qr/?b=SLDWRKS&amp;i=C-6RWCFQZ75A" target="_blank" rel="noopener noreferrer">Verify certification</a></div>
           </div>
         </article>
+        </div>
       </section>
 
       <section aria-labelledby="featured-heading">
-        <h3 id="featured-heading">Featured on</h3>
+        <h2 id="featured-heading">Featured on</h2>
         <ul class="simple-list press-list">
           <li><img src="assets/bio-logos/scbx.png" width="148" height="72" alt="" loading="lazy"><div><a href="https://investor.scbx.com/en/document/viewer/187381/annual-report-2025-form-56-1-one-report" target="_blank" rel="noopener noreferrer">SCBX: Annual Report 2025 (Form 56-1 One Report)</a> — recognition of the SIGIR 2025 LiveRAG result (p. 19).</div></li>
           <li><img src="assets/activities/techsauce.webp" width="340" height="65" alt="" loading="lazy"><div><a href="https://techsauce.co/news/scb-10x-typhoon-a-star-ai-research-acl-2025" target="_blank" rel="noopener noreferrer">Techsauce: Typhoon's A* AI research collaborations at ACL 2025</a></div></li>
           <li><img src="assets/activities/techsauce.webp" width="340" height="65" alt="" loading="lazy"><div><a href="https://techsauce.co/news/scbx-wins-5th-acm-sigir-2025-rag-competition" target="_blank" rel="noopener noreferrer">Techsauce: SCBX places 5th in the ACM SIGIR 2025 LiveRAG Challenge</a></div></li>
         </ul>
       </section>
-    </main>
+  </main>
 
-    <footer>© <span id="year">2026</span> Saksorn Ruangtanusak</footer>
-  </div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Saksorn Ruangtanusak</span>
+      <nav aria-label="Contact">
+        <a href="mailto:saksorn.ruang@gmail.com">Email</a>
+        <a href="https://scholar.google.com/citations?user=xvEb1Q0AAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Scholar</a>
+        <a href="https://www.linkedin.com/in/saksorn" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/saksornr" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </footer>
   <script src="script.js"></script>
+  <script src="misc.js" defer></script>
 </body>
 </html>

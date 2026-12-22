@@ -469,7 +469,7 @@ const name = story.querySelector('h1');
 function fitName() {
   const line = document.createRange();
   line.selectNodeContents(name);
-  name.style.setProperty('--em', (line.getBoundingClientRect().width / parseFloat(getComputedStyle(name).fontSize) - .06).toFixed(3));
+  story.style.setProperty('--em', (line.getBoundingClientRect().width / parseFloat(getComputedStyle(name).fontSize) - .06).toFixed(3));
 }
 fitName();
 document.fonts.ready.then(fitName);
