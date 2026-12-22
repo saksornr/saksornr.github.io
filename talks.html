@@ -23,42 +23,46 @@
   <title>Teaching, Talks &amp; Mentoring — Saksorn Ruangtanusak</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Google+Sans+Text:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Noto+Sans+Thai:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="talks.css">
 </head>
-<body>
-  <div class="site">
-    <header>
-      <h1 class="site-name"><a href="index.html">Saksorn Ruangtanusak</a></h1>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="index.html">About</a>
-        <a href="publications.html">Publications</a>
-        <a href="talks.html" aria-current="page">Teaching</a>
-        <a href="awards.html">Awards</a>
-        <a href="misc.html">Misc</a>
-        <a href="/skills/">Skills</a>
-      </nav>
-    </header>
+<body class="talks">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="mark glass" href="index.html"><img src="/assets/previews/avatar.webp" width="72" height="71" alt="">Saksorn Ruangtanusak</a>
+    <nav class="nav glass" aria-label="Main navigation">
+      <a href="index.html"><svg aria-hidden="true"><use href="/assets/icons.svg#about"/></svg><span>About</span></a>
+      <a href="publications.html"><svg aria-hidden="true"><use href="/assets/icons.svg#publications"/></svg><span>Publications</span></a>
+      <a href="talks.html" aria-current="page"><i class="lens"></i><svg aria-hidden="true"><use href="/assets/icons.svg#teaching"/></svg><span>Teaching</span></a>
+      <a href="awards.html"><svg aria-hidden="true"><use href="/assets/icons.svg#awards"/></svg><span>Awards</span></a>
+      <a href="misc.html"><svg aria-hidden="true"><use href="/assets/icons.svg#misc"/></svg><span>Misc</span></a>
+      <a href="/skills/"><svg aria-hidden="true"><use href="/assets/icons.svg#skills"/></svg><span>Skills</span></a>
+    </nav>
+  </header>
 
-    
-
-    <main class="page-copy engagement-page">
-      <h2 class="page-title">Teaching, Talks &amp; Mentoring</h2>
-      <p class="page-intro">Public talks, courses, and hands-on work with students and AI builders.</p>
+  <main id="main">
+    <div class="show" data-tone="dark">
+      <div class="wrap opening">
+        <h1>Teaching, Talks &amp; Mentoring</h1>
+        <p>Public talks, courses, and hands-on work with students and AI builders.</p>
+      </div>
+      <div class="flow" hidden></div>
       <nav class="engagement-jump" aria-label="Filter the timeline" hidden>
         <a id="all" data-filter="all" href="#all" aria-current="true">All <span>25</span></a>
         <a id="talks" data-filter="talks" href="#talks">Talks <span>10</span></a>
         <a id="teaching" data-filter="teaching" href="#teaching">Teaching <span>3</span></a>
         <a id="mentoring" data-filter="mentoring" href="#mentoring">Mentoring <span>12</span></a>
       </nav>
+    </div>
+    <div class="wrap">
       <p class="engagement-sr" data-engagement-status aria-live="polite"></p>
       <section class="engagement-section" aria-label="Engagements in reverse chronological order">
         <div class="engagement-list">
-          <article id="global-ai-nights-2026" data-category="talks" data-sort-date="2026-12-18" class="engagement engagement-visual">
-            <figure class="engagement-figure engagement-figure-wide"><img src="/assets/talk-media/global-ai-nights-bangkok-2026.png" width="2000" height="1125" alt="Global AI Nights Bangkok talk poster featuring Saksorn Ruangtanusak." loading="lazy" decoding="async"><figcaption>Session poster · Global AI Nights Bangkok</figcaption></figure>
+          <article id="global-ai-nights-2026" data-category="talks" data-sort-date="2026-12-18" class="engagement rise">
+            <figure class="engagement-figure engagement-figure-wide"><img src="/assets/previews/global-ai-nights-bangkok-2026.webp" width="1100" height="619" alt="Global AI Nights Bangkok talk poster featuring Saksorn Ruangtanusak." loading="lazy" decoding="async"><figcaption>Session poster · Global AI Nights Bangkok</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2026-12-18">18 Dec 2026</time></p><span class="engagement-tag talks">Talks</span></div>
-            <h3>The Best AI … Who Decides? How? And What Next?</h3>
+            <h2>The Best AI … Who Decides? How? And What Next?</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos" aria-hidden="true"><svg width="108" height="22" viewBox="82 82 540 110" focusable="false"><image href="/assets/talk-media/global-ai-nights-bangkok-2026.png" width="2000" height="1125"></image></svg></span>
               <span class="engagement-event-label">Global AI Nights Bangkok · SCBX NEXT TECH, 4th floor, Siam Paragon</span>
@@ -67,10 +71,10 @@
             <p class="engagement-event">Talk in Thai · Event hours: 18:00–21:30 ICT</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://globalai.community/e/n5bqeg39" target="_blank" rel="noopener noreferrer">Event page &amp; registration</a></li><li><a href="https://www.facebook.com/events/1245037865148357/" target="_blank" rel="noopener noreferrer">Facebook event</a></li><li><a href="/global-ai-talk-2026.html">Slides</a></li></ul></div>
           </article>
-          <article id="wiml-gendered-personas" data-category="mentoring" data-sort-date="2026-12-00" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/punchaya-wiml-poster.webp" alt="Punchaya Chancharoen discusses the He, She, It research poster with an attendee." loading="lazy" decoding="async"><figcaption>Punchaya Chancharoen with the He, She, It poster · NeurIPS 2026 WiML Workshop</figcaption></figure>
+          <article id="wiml-gendered-personas" data-category="mentoring" data-sort-date="2026-12-00" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/punchaya-wiml-poster.webp" width="1100" height="825" alt="Punchaya Chancharoen discusses the He, She, It research poster with an attendee." loading="lazy" decoding="async"><figcaption>Punchaya Chancharoen with the He, She, It poster · NeurIPS 2026 WiML Workshop</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date">2026</p><span class="engagement-tag mentoring">Mentoring</span></div>
-            <h3>He, She, It: Does Gender Affect Agent Capabilities? Auditing Gendered Personas on Professional Tasks</h3>
+            <h2>He, She, It: Does Gender Affect Agent Capabilities? Auditing Gendered Personas on Professional Tasks</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/pub-media/neurips-selected.png" width="220" height="84" alt="" loading="lazy" decoding="async">
@@ -81,10 +85,10 @@
             <p class="engagement-event">Punchaya Chancharoen, Alisa Khamsamut</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://openreview.net/forum?id=Io0Cxyjx0G" target="_blank" rel="noopener noreferrer">OpenReview</a></li><li><a href="https://neurips.cc/virtual/2026/loc/sydney/163729" target="_blank" rel="noopener noreferrer">NeurIPS poster listing</a></li><li><a href="https://sites.google.com/wimlworkshop.org/wimlworkshopneurips2026" target="_blank" rel="noopener noreferrer">WiML Workshop</a></li><li><a href="https://www.borntodev.com/2026/12/08/neurips-2026-sydney-wiml/" target="_blank" rel="noopener noreferrer">Punchaya’s NeurIPS recap (BorntoDev)</a></li></ul></div>
           </article>
-          <article id="poker-preference-mentoring" data-category="mentoring" data-sort-date="2026-11-20" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/spoke-isai-nlp-workshop-photo.jpg" width="2048" height="1536" alt="A speaker presents the SPOKE poker-agent research at the iSAI-NLP Student Research Workshop." loading="lazy" decoding="async"><figcaption>SPOKE presentation · iSAI-NLP 2026 Student Research Workshop</figcaption></figure>
+          <article id="poker-preference-mentoring" data-category="mentoring" data-sort-date="2026-11-20" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/spoke-isai-nlp-workshop-photo.webp" width="1100" height="825" alt="A speaker presents the SPOKE poker-agent research at the iSAI-NLP Student Research Workshop." loading="lazy" decoding="async"><figcaption>SPOKE presentation · iSAI-NLP 2026 Student Research Workshop</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2026-11-20">20 Nov 2026</time></p><span class="engagement-tag mentoring">Mentoring</span></div>
-            <h3>Teaching AI Agent to Play Poker Strategically Through Preference Optimization</h3>
+            <h2>Teaching AI Agent to Play Poker Strategically Through Preference Optimization</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/talk-logos/isai-nlp-2026.png" width="150" height="90" alt="" loading="lazy" decoding="async">
@@ -95,10 +99,10 @@
             <p class="engagement-event">Phurinat Polasa, Thanapon Thanadunpremdet</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://arxiv.org/abs/2610.27028" target="_blank" rel="noopener noreferrer">Read the preprint</a></li><li><a href="https://arxiv.org/pdf/2610.27028#page=2" target="_blank" rel="noopener noreferrer">View Fig. 2</a></li><li><a href="https://isai-nlp2026.aiat.or.th/srw2026" target="_blank" rel="noopener noreferrer">Workshop page</a></li></ul></div>
           </article>
-          <article id="devfest-bangkok-2026" data-category="talks" data-sort-date="2026-11-15" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/devfest-bangkok-rolecapbench-talk.png" width="2048" height="1150" alt="Saksorn Ruangtanusak speaks at Google DevFest Bangkok beside the opening slide for the role-capability leakage study." loading="lazy" decoding="async"><figcaption>Frame from the talk recording · Google DevFest Bangkok 2026</figcaption></figure>
+          <article id="devfest-bangkok-2026" data-category="talks" data-sort-date="2026-11-15" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/devfest-bangkok-rolecapbench-talk.webp" width="1100" height="618" alt="Saksorn Ruangtanusak speaks at Google DevFest Bangkok beside the opening slide for the role-capability leakage study." loading="lazy" decoding="async"><figcaption>Frame from the talk recording · Google DevFest Bangkok 2026</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2026-11-15">15 Nov 2026</time></p><span class="engagement-tag talks">Talks</span></div>
-            <h3>When a Kindergartener Solves Calculus: What Gemma Teaches Us About Role-Playing Agents</h3>
+            <h2>When a Kindergartener Solves Calculus: What Gemma Teaches Us About Role-Playing Agents</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/talk-logos/google.png" width="192" height="65" alt="" loading="lazy" decoding="async">
@@ -108,10 +112,10 @@
             <p>Can an AI sound like a kindergartener and still solve calculus? This talk explores role-capability leakage: when a model speaks in character but performs beyond the abilities of its assigned role.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://youtu.be/a-6UJABMsgE?t=23586" target="_blank" rel="noopener noreferrer">Watch the talk</a></li><li><a href="https://arxiv.org/abs/2609.39846" target="_blank" rel="noopener noreferrer">Read the pre-print</a></li><li><a href="https://gdg.community.dev/events/details/google-gdg-cloud-bangkok-presents-devfest-bangkok-2026/cohost-gdg-bangkok/" target="_blank" rel="noopener noreferrer">Event page</a></li></ul></div>
           </article>
-          <article id="rdl-research-mentoring" data-category="mentoring" data-sort-date="2026-11-03" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/rdl-peem-stanford-workshop.png" width="1179" height="884" alt="Peem Puangmaha stands beside the Relational Deep Learning in Practice poster at Stanford." loading="lazy" decoding="async"><figcaption>Peem Puangmaha with the poster · Stanford Data-Centric AI Workshop</figcaption></figure>
+          <article id="rdl-research-mentoring" data-category="mentoring" data-sort-date="2026-11-03" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/rdl-peem-stanford-workshop.webp" width="1100" height="825" alt="Peem Puangmaha stands beside the Relational Deep Learning in Practice poster at Stanford." loading="lazy" decoding="async"><figcaption>Peem Puangmaha with the poster · Stanford Data-Centric AI Workshop</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date">3 Nov 2026</p><span class="engagement-tag mentoring">Mentoring</span></div>
-            <h3>Relational Deep Learning in Practice: From Enterprise Databases to Predictive Models</h3>
+            <h2>Relational Deep Learning in Practice: From Enterprise Databases to Predictive Models</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/pub-media/stanford-block-s.png" width="128" height="128" alt="" loading="lazy" decoding="async">
@@ -122,10 +126,10 @@
             <p class="engagement-event">Mahannop Thabua, Peem Puangmaha</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="/assets/relational-deep-learning-in-practice-stanford-2026.pdf" target="_blank" rel="noopener noreferrer">View the poster</a></li><li><a href="https://snap.stanford.edu/graphlearning-workshop-2026/" target="_blank" rel="noopener noreferrer">Stanford workshop program</a></li></ul></div>
           </article>
-          <article id="seataubench-emnlp-2026" data-category="talks" data-sort-date="2026-10-25" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/seataubench-emnlp-poster-session.png" width="2048" height="1536" alt="Group photo in front of the SEATauBench research poster at EMNLP 2026." loading="lazy" decoding="async"><figcaption>SEATauBench poster session · EMNLP 2026</figcaption></figure>
+          <article id="seataubench-emnlp-2026" data-category="talks" data-sort-date="2026-10-25" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/seataubench-emnlp-poster-session.webp" width="1100" height="825" alt="Group photo in front of the SEATauBench research poster at EMNLP 2026." loading="lazy" decoding="async"><figcaption>SEATauBench poster session · EMNLP 2026</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2026-10-25">25 Oct 2026</time></p><span class="engagement-tag talks">Talks</span></div>
-            <h3>SEATauBench: Progressively Adapting Tool-Agent-User Evaluation Into Low-Resource Southeast Asian Languages</h3>
+            <h2>SEATauBench: Progressively Adapting Tool-Agent-User Evaluation Into Low-Resource Southeast Asian Languages</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/pub-media/emnlp-2026.png" width="126" height="83" alt="" loading="lazy" decoding="async">
@@ -135,10 +139,10 @@
             <p>Changing only the conversation language tells us surprisingly little about whether an agent can finish a localized task. SEATauBench tests what happens as tools and task domains are adapted across five languages, including Thai.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://aclanthology.org/2026.findings-emnlp.502/" target="_blank" rel="noopener noreferrer">Read the paper</a></li><li><a href="https://github.com/SEACrowd/SEATauBench" target="_blank" rel="noopener noreferrer">Benchmark and code</a></li></ul></div>
           </article>
-          <article id="sovereign-ai" data-category="talks" data-sort-date="2026-09-15" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/sovereign-ai-event.jpg" width="1500" height="1000" alt="Two attendees in front of the Evaluation-First Sovereign AI #1 agenda at DistrictX." loading="lazy" decoding="async"><figcaption>Event photo · Evaluation-First Sovereign AI #1</figcaption></figure>
+          <article id="sovereign-ai" data-category="talks" data-sort-date="2026-09-15" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/sovereign-ai-event.webp" width="1100" height="733" alt="Two attendees in front of the Evaluation-First Sovereign AI #1 agenda at DistrictX." loading="lazy" decoding="async"><figcaption>Event photo · Evaluation-First Sovereign AI #1</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2026-09-15">15 Sep 2026</time></p><span class="engagement-tag talks">Talks</span></div>
-            <h3>SEATauBench: Adapting Tool-Agent-User Evaluation Into Low-Resource Southeast Asian Languages</h3>
+            <h2>SEATauBench: Adapting Tool-Agent-User Evaluation Into Low-Resource Southeast Asian Languages</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/talk-logos/vistec.png" width="192" height="72" alt="" loading="lazy" decoding="async">
@@ -150,10 +154,10 @@
             <p>I presented SEATauBench as an AI Scientist at SCB DataX, showing how evaluations in English can miss failures that emerge when conversations, tools, and task domains are adapted for Southeast Asian users. Organized by VISTEC, SCB 10X, and Typhoon.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://luma.com/k91n5pvc" target="_blank" rel="noopener noreferrer">Event agenda</a></li><li><a href="https://aclanthology.org/2026.findings-emnlp.502/" target="_blank" rel="noopener noreferrer">Read the paper</a></li></ul></div>
           </article>
-          <article id="alumni-spotlight" data-category="talks" data-sort-date="2026-09-03" class="engagement engagement-visual">
-            <figure class="engagement-figure engagement-figure-wide"><img src="/assets/talk-media/alumni-spotlight.webp" width="590" height="394" alt="Group photo from the third Super AI Night NEXT meetup" loading="lazy" decoding="async"><figcaption>Event photo · Super AI Engineer / AIAT</figcaption></figure>
+          <article id="alumni-spotlight" data-category="talks" data-sort-date="2026-09-03" class="engagement rise">
+            <figure class="engagement-figure engagement-figure-wide"><img src="/assets/previews/alumni-spotlight.webp" width="590" height="394" alt="Group photo from the third Super AI Night NEXT meetup" loading="lazy" decoding="async"><figcaption>Event photo · Super AI Engineer / AIAT</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2026-09-03">3 Sep 2026</time></p><span class="engagement-tag talks">Talks</span></div>
-            <h3>AI Alumni Spotlight: Sharing Success Stories to Inspire the Next Generation</h3>
+            <h2>AI Alumni Spotlight: Sharing Success Stories to Inspire the Next Generation</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/bio-logos/superai.png" width="144" height="131" alt="" loading="lazy" decoding="async">
@@ -193,10 +197,10 @@
     </ul></details>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://www.facebook.com/share/p/1LmUwc4GGa/" target="_blank" rel="noopener noreferrer">Organizer’s recap</a></li></ul></div>
           </article>
-          <article id="typhoon-cmu" data-category="talks" data-sort-date="2026-07-24" class="engagement engagement-visual">
-            <figure class="engagement-figure engagement-figure-wide"><img src="/assets/talk-media/typhoon-cmu-workshop.jpg" width="2048" height="1536" alt="Participants pose for a group photo at the Typhoon workshop at Chiang Mai University." loading="lazy" decoding="async"><figcaption>Workshop group photo · Faculty of Economics, Chiang Mai University</figcaption></figure>
+          <article id="typhoon-cmu" data-category="talks" data-sort-date="2026-07-24" class="engagement rise">
+            <figure class="engagement-figure engagement-figure-wide"><img src="/assets/previews/typhoon-cmu-workshop.webp" width="1100" height="825" alt="Participants pose for a group photo at the Typhoon workshop at Chiang Mai University." loading="lazy" decoding="async"><figcaption>Workshop group photo · Faculty of Economics, Chiang Mai University</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2026-07-24">24 Jul 2026</time></p><span class="engagement-tag talks">Talks</span></div>
-            <h3>Reimagine Your Workflows using Typhoon with Coding Agent</h3>
+            <h2>Reimagine Your Workflows using Typhoon with Coding Agent</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/talk-logos/chiang-mai-university.png" width="192" height="81" alt="" loading="lazy" decoding="async">
@@ -206,10 +210,10 @@
             <p>I showed how Typhoon and a coding agent can help redesign everyday workplace workflows.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://www.econ.cmu.ac.th/en/event-news/a25318bf-5350-4e0b-a000-f1f5f9e26c2c" target="_blank" rel="noopener noreferrer">University workshop recap</a></li><li><a href="https://opentyphoon.ai/" target="_blank" rel="noopener noreferrer">Explore Typhoon</a></li></ul></div>
           </article>
-          <article id="hyper-personalization" data-category="talks" data-sort-date="2026-07-06" class="engagement engagement-visual">
-            <figure class="engagement-figure engagement-figure-wide"><img src="/assets/talk-media/hyper-personalization-scbx.jpg" width="1024" height="768" alt="SCBX Young Tech Scholars pose together in front of the Hyper-Personalization presentation." loading="lazy" decoding="async"><figcaption>Group photo · SCBX Young Tech Scholars</figcaption></figure>
+          <article id="hyper-personalization" data-category="talks" data-sort-date="2026-07-06" class="engagement rise">
+            <figure class="engagement-figure engagement-figure-wide"><img src="/assets/previews/hyper-personalization-scbx.webp" width="1024" height="768" alt="SCBX Young Tech Scholars pose together in front of the Hyper-Personalization presentation." loading="lazy" decoding="async"><figcaption>Group photo · SCBX Young Tech Scholars</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2026-07-06">6 Jul 2026</time></p><span class="engagement-tag talks">Talks</span></div>
-            <h3>Hyper-Personalization</h3>
+            <h2>Hyper-Personalization</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/bio-logos/scbx.png" width="148" height="72" alt="" loading="lazy" decoding="async">
@@ -219,10 +223,10 @@
             <p>I spoke about how data and AI can make financial services more relevant to people, from what gets recommended to when it’s useful to show it.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://www.instagram.com/scbxminixtern/" target="_blank" rel="noopener noreferrer">MiniXtern program on Instagram</a></li><li><a href="https://www.scbx.com/en/scbx-young-tech-scholarship/" target="_blank" rel="noopener noreferrer">Young Tech Scholarship</a></li></ul></div>
           </article>
-          <article id="scbx-fintech" data-category="talks" data-sort-date="2025-05-26" class="engagement engagement-visual">
-            <figure class="engagement-figure engagement-figure-wide"><img src="/assets/talk-media/scbx-fintech-panel.jpg" width="2048" height="1365" alt="Three panelists speak on stage beneath the From SuperAI Engineer to SCBX title slide." loading="lazy" decoding="async"><figcaption>Event photo · Super AI Engineer / AIAT</figcaption></figure>
+          <article id="scbx-fintech" data-category="talks" data-sort-date="2025-05-26" class="engagement rise">
+            <figure class="engagement-figure engagement-figure-wide"><img src="/assets/previews/scbx-fintech-panel.webp" width="1100" height="733" alt="Three panelists speak on stage beneath the From SuperAI Engineer to SCBX title slide." loading="lazy" decoding="async"><figcaption>Event photo · Super AI Engineer / AIAT</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2025-05-26">26 May 2025</time></p><span class="engagement-tag talks">Talks</span></div>
-            <h3>From SuperAI Engineer to SCBX: Journey into AI Fintech Innovation</h3>
+            <h2>From SuperAI Engineer to SCBX: Journey into AI Fintech Innovation</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/talk-logos/super-ai-engineer-season-5.png" width="192" height="64" alt="" loading="lazy" decoding="async">
@@ -232,10 +236,10 @@
             <p>We shared our paths from Super AI Engineer to SCBX and discussed what it looks like to work on AI in financial services.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://www.facebook.com/share/p/1FbtcMsKxh/" target="_blank" rel="noopener noreferrer">Organizer’s recap</a></li></ul></div>
           </article>
-          <article id="voice-understanding" data-category="mentoring" data-sort-date="2025-05-26" class="engagement engagement-visual">
-            <figure class="engagement-figure engagement-figure-wide"><img src="/assets/talk-media/voice-understanding-season-5-banner.png" width="560" height="280" alt="Super AI Engineer Season 5 program banner." loading="lazy" decoding="async"><figcaption>Program banner · Super AI Engineer Season 5</figcaption></figure>
+          <article id="voice-understanding" data-category="mentoring" data-sort-date="2025-05-26" class="engagement rise">
+            <figure class="engagement-figure engagement-figure-wide"><img src="/assets/previews/voice-understanding-season-5-banner.webp" width="560" height="280" alt="Super AI Engineer Season 5 program banner." loading="lazy" decoding="async"><figcaption>Program banner · Super AI Engineer Season 5</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2025-05-26">26 May 2025</time></p><span class="engagement-tag mentoring">Mentoring</span></div>
-            <h3>SCBX AI Hackathon: Voice Understanding</h3>
+            <h2>SCBX AI Hackathon: Voice Understanding</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/talk-logos/super-ai-engineer-season-5.png" width="192" height="64" alt="" loading="lazy" decoding="async">
@@ -245,10 +249,10 @@
             <p>I designed, judged, and helped run a challenge using both generated and real speech. Teams were evaluated on how accurately they classified audio and how well their APIs performed under load.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://www.kaggle.com/competitions/audio-understanding" target="_blank" rel="noopener noreferrer">Kaggle competition</a></li><li><a href="https://www.facebook.com/share/p/1A8y7cbmv8/" target="_blank" rel="noopener noreferrer">Hackathon post</a></li><li><a href="https://www.facebook.com/share/p/1FbtcMsKxh/" target="_blank" rel="noopener noreferrer">Organizer’s recap</a></li></ul></div>
           </article>
-          <article id="language-model-lecture" data-category="teaching" data-sort-date="2025-01-29" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/language-model-lecture-wide.png" width="1672" height="941" alt="Official poster for How Does a Language Model See the World?" loading="lazy" decoding="async"><figcaption>Lecture poster · Super AI Engineer / AIAT</figcaption></figure>
+          <article id="language-model-lecture" data-category="teaching" data-sort-date="2025-01-29" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/language-model-lecture-wide.webp" width="1100" height="619" alt="Official poster for How Does a Language Model See the World?" loading="lazy" decoding="async"><figcaption>Lecture poster · Super AI Engineer / AIAT</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2025-01-29">29 Jan 2025</time></p><span class="engagement-tag teaching">Teaching</span></div>
-            <h3>How Does a Language Model See the World?</h3>
+            <h2>How Does a Language Model See the World?</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/talk-logos/super-ai-engineer-season-5.png" width="192" height="64" alt="" loading="lazy" decoding="async">
@@ -258,10 +262,10 @@
             <p>An introductory lecture on how language models process text and use it to analyze and make sense of information.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://www.facebook.com/SuperAIEngineer/posts/1167982195334313/" target="_blank" rel="noopener noreferrer">Lecture announcement</a></li><li><a href="https://aiat.or.th/news_super-ai-engineer-season-5-press-conference/" target="_blank" rel="noopener noreferrer">Season 5 program</a></li></ul></div>
           </article>
-          <article id="exp-house-season-5" data-category="mentoring" data-sort-date="2025-00-00" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/exp-house-season-5.webp" width="810" height="540" alt="EXP House Season 5 organizer graphic showing the coaching team" loading="lazy" decoding="async"><figcaption>Team graphic · Super AI Engineer / AIAT</figcaption></figure>
+          <article id="exp-house-season-5" data-category="mentoring" data-sort-date="2025-00-00" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/exp-house-season-5.webp" width="810" height="540" alt="EXP House Season 5 organizer graphic showing the coaching team" loading="lazy" decoding="async"><figcaption>Team graphic · Super AI Engineer / AIAT</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date">2025 · Season 5</p><span class="engagement-tag mentoring">Mentoring</span></div>
-            <h3>Professor Coach, SuperAI Engineer</h3>
+            <h2>Professor Coach, SuperAI Engineer</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/talk-logos/exp-house.png" width="192" height="82" alt="" loading="lazy" decoding="async">
@@ -272,10 +276,10 @@
             <p>I coached the EXP House team as they worked through the program’s hands-on AI challenges.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://web.facebook.com/SuperAIEngineer/posts/-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%97%E0%B8%B5%E0%B8%A1%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B9%81%E0%B8%81%E0%B8%A3%E0%B9%88%E0%B8%87-%E0%B8%A3%E0%B8%B9%E0%B9%89%E0%B8%88%E0%B8%B1%E0%B8%81%E0%B8%AA%E0%B8%A1%E0%B8%B2%E0%B8%8A%E0%B8%B4%E0%B8%81%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99-exp-%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%A5%E0%B8%A2%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%99%E0%B8%B3%E0%B8%97%E0%B8%B5%E0%B8%A1%E0%B9%82%E0%B8%94%E0%B8%A2-%E0%B8%A3%E0%B8%A8%E0%B8%94%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B4%E0%B8%8D%E0%B8%8D%E0%B8%B2-%E0%B8%AA%E0%B8%87%E0%B8%A7%E0%B8%99%E0%B8%B1/1230610025738196/" target="_blank" rel="noopener noreferrer">Meet the EXP House team</a></li><li><a href="https://aiat.or.th/news_super-ai-engineer-season-5-press-conference/" target="_blank" rel="noopener noreferrer">Season 5 program</a></li></ul></div>
           </article>
-          <article id="thai-end-of-turn-mentoring" data-category="mentoring" data-sort-date="2025-00-00" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/thai-end-of-turn-icsec-2025.jpg" width="1024" height="768" alt="Two attendees in front of the ICSEC and JCSSE 2025 conference banner." loading="lazy" decoding="async"><figcaption>Conference photo · IEEE ICSEC 2025</figcaption></figure>
+          <article id="thai-end-of-turn-mentoring" data-category="mentoring" data-sort-date="2025-00-00" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/thai-end-of-turn-icsec-2025.webp" width="1024" height="768" alt="Two attendees in front of the ICSEC and JCSSE 2025 conference banner." loading="lazy" decoding="async"><figcaption>Conference photo · IEEE ICSEC 2025</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date">2025</p><span class="engagement-tag mentoring">Mentoring</span></div>
-            <h3>Thai Semantic End-of-Turn Detection for Real-Time Voice Agents</h3>
+            <h2>Thai Semantic End-of-Turn Detection for Real-Time Voice Agents</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/talk-logos/icsec-2025.png" width="91" height="90" alt="" loading="lazy" decoding="async">
@@ -287,10 +291,10 @@
             <p class="engagement-event">Thanapol Popit</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://doi.org/10.1109/ICSEC67360.2025.11298110" target="_blank" rel="noopener noreferrer">IEEE Xplore</a></li><li><a href="https://arxiv.org/abs/2510.04016" target="_blank" rel="noopener noreferrer">Read the preprint</a></li><li><a href="https://arxiv.org/pdf/2510.04016#page=2" target="_blank" rel="noopener noreferrer">View Fig. 2</a></li></ul></div>
           </article>
-          <article id="speech-conversation-mentoring" data-category="mentoring" data-sort-date="2025-00-00" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/speechconversationbench-scbx-mentoring.png" width="1930" height="998" alt="Two people standing in front of the SCBX logo." loading="lazy" decoding="async"><figcaption>Mentoring photo · SCBX R&amp;D</figcaption></figure>
+          <article id="speech-conversation-mentoring" data-category="mentoring" data-sort-date="2025-00-00" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/speechconversationbench-scbx-mentoring.webp" width="1100" height="569" alt="Two people standing in front of the SCBX logo." loading="lazy" decoding="async"><figcaption>Mentoring photo · SCBX R&amp;D</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2025">2025</time></p><span class="engagement-tag mentoring">Mentoring</span></div>
-            <h3>SCB: SpeechConversationBench for Evaluating Multi-Turn Reasoning in Speech-to-Speech Models</h3>
+            <h2>SCB: SpeechConversationBench for Evaluating Multi-Turn Reasoning in Speech-to-Speech Models</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/bio-logos/scbx.png" width="148" height="72" alt="" loading="lazy" decoding="async">
@@ -301,10 +305,10 @@
             <p class="engagement-event">Kanpat Vesessook</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://arxiv.org/abs/2609.40198" target="_blank" rel="noopener noreferrer">Read the preprint</a></li><li><a href="https://arxiv.org/pdf/2609.40198#page=2" target="_blank" rel="noopener noreferrer">View Fig. 1</a></li></ul></div>
           </article>
-          <article id="genai-thailand" data-category="talks" data-sort-date="2024-07-29" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/genai-thailand.webp" width="480" height="270" alt="Binding Language-Image video thumbnail with Saksorn Ruangtanusak" loading="lazy" decoding="async"><figcaption>Video thumbnail · GenAI Engineer Thailand</figcaption></figure>
+          <article id="genai-thailand" data-category="talks" data-sort-date="2024-07-29" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/genai-thailand.webp" width="480" height="270" alt="Binding Language-Image video thumbnail with Saksorn Ruangtanusak" loading="lazy" decoding="async"><figcaption>Video thumbnail · GenAI Engineer Thailand</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2024-07-29">29 Jul 2024</time></p><span class="engagement-tag talks">Talks</span></div>
-            <h3>โลกสองใบ: Binding Language-Image Ft. Saksorn Ruangtanusak</h3>
+            <h2>โลกสองใบ: Binding Language-Image Ft. Saksorn Ruangtanusak</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/talk-logos/genai-engineering-thailand.png" width="90" height="90" alt="" loading="lazy" decoding="async">
@@ -314,10 +318,10 @@
             <p>I discussed how models connect images and text, and how those shared representations support image retrieval, captioning, and visual question answering.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://www.youtube.com/watch?v=P8eLMm6uPDU&amp;t=1092s" target="_blank" rel="noopener noreferrer">Watch the talk</a></li></ul></div>
           </article>
-          <article id="pakapongza" data-category="talks" data-sort-date="2024-07-10" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/pakapongza.webp" width="480" height="270" alt="PakapongZa’s Talk thumbnail with the host and Harry" loading="lazy" decoding="async"><figcaption>Video thumbnail · PakapongZa</figcaption></figure>
+          <article id="pakapongza" data-category="talks" data-sort-date="2024-07-10" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/pakapongza.webp" width="480" height="270" alt="PakapongZa’s Talk thumbnail with the host and Harry" loading="lazy" decoding="async"><figcaption>Video thumbnail · PakapongZa</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2024-07-10">10 Jul 2024</time></p><span class="engagement-tag talks">Talks</span></div>
-            <h3>พูดคุยกับ Harry Research | โมเดลมันรู้ได้ไงว่าภาพนี้คืออะไร</h3>
+            <h2>พูดคุยกับ Harry Research | โมเดลมันรู้ได้ไงว่าภาพนี้คืออะไร</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/talk-logos/pakapongza.png" width="112" height="90" alt="" loading="lazy" decoding="async">
@@ -327,10 +331,10 @@
             <p>We discussed how a model knows what’s in an image, using CLIP as a way to explain what models can learn from paired images and text.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://www.youtube.com/watch?v=Jqf6iNAjxgs&amp;t=440s" target="_blank" rel="noopener noreferrer">Watch the conversation</a></li><li><a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener noreferrer">Read the CLIP paper</a></li></ul></div>
           </article>
-          <article id="build-with-ai" data-category="mentoring" data-sort-date="2024-05-19" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/google-build-with-ai-day-group.png" width="2048" height="1216" alt="Group photo in front of the Google Developer Groups Bangkok Build with AI stage." loading="lazy" decoding="async"><figcaption>Group photo · Google Build with AI Day</figcaption></figure>
+          <article id="build-with-ai" data-category="mentoring" data-sort-date="2024-05-19" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/google-build-with-ai-day-group.webp" width="1100" height="653" alt="Group photo in front of the Google Developer Groups Bangkok Build with AI stage." loading="lazy" decoding="async"><figcaption>Group photo · Google Build with AI Day</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2024-05-19">19 May 2024</time></p><span class="engagement-tag mentoring">Mentoring</span></div>
-            <h3>Member of Technical Staff, Google Build with AI Day</h3>
+            <h2>Member of Technical Staff, Google Build with AI Day</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/talk-logos/google.png" width="192" height="65" alt="" loading="lazy" decoding="async">
@@ -340,10 +344,10 @@
             <p>I helped participants use Gemini on Google Cloud during hands-on sessions and wrote LLM-based quizzes to check their understanding.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://gdg.community.dev/events/details/google-gdg-bangkok-presents-build-with-ai-bangkok-chaiyo-gcp/" target="_blank" rel="noopener noreferrer">Official event page</a></li></ul></div>
           </article>
-          <article id="kaggle-lecture" data-category="teaching" data-sort-date="2024-01-27" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/kaggle-lecture.webp" width="810" height="540" alt="January 2024 Super AI Engineer lecture schedule listing Introduction to Kaggle" loading="lazy" decoding="async"><figcaption>Lecture schedule · Super AI Engineer / AIAT</figcaption></figure>
+          <article id="kaggle-lecture" data-category="teaching" data-sort-date="2024-01-27" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/kaggle-lecture.webp" width="810" height="540" alt="January 2024 Super AI Engineer lecture schedule listing Introduction to Kaggle" loading="lazy" decoding="async"><figcaption>Lecture schedule · Super AI Engineer / AIAT</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2024-01-27">27 Jan 2024</time></p><span class="engagement-tag teaching">Teaching</span></div>
-            <h3>Introduction to Kaggle: Home for Data Scientists</h3>
+            <h2>Introduction to Kaggle: Home for Data Scientists</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/bio-logos/superai.png" width="144" height="131" alt="" loading="lazy" decoding="async">
@@ -353,10 +357,10 @@
             <p>I introduced Kaggle to aspiring data scientists ahead of the program’s hands-on work.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://www.facebook.com/SuperAIEngineer/posts/885527180246484/" target="_blank" rel="noopener noreferrer">See the lecture schedule</a></li></ul></div>
           </article>
-          <article id="aiat-data-science" data-category="teaching" data-sort-date="2024-00-00" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/aiat-basic-data-science-wide.png" width="1672" height="941" alt="Basic of Data Science course poster with instructor Saksorn Ruangtanusak." loading="lazy" decoding="async"><figcaption>Course poster · AIAT MOOC</figcaption></figure>
+          <article id="aiat-data-science" data-category="teaching" data-sort-date="2024-00-00" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/aiat-basic-data-science-wide.webp" width="1100" height="619" alt="Basic of Data Science course poster with instructor Saksorn Ruangtanusak." loading="lazy" decoding="async"><figcaption>Course poster · AIAT MOOC</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date">2024</p><span class="engagement-tag teaching">Teaching</span></div>
-            <h3>Instructor, Basic of Data Science</h3>
+            <h2>Instructor, Basic of Data Science</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/bio-logos/superai.png" width="144" height="131" alt="" loading="lazy" decoding="async">
@@ -366,10 +370,10 @@
             <p>I taught an introductory online course in data science for learners entering the national AI training program.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://mooc2.aiat.or.th/courses/course-v1:AIAT+DSC1009+2024/about" target="_blank" rel="noopener noreferrer">View the course</a></li><li><a href="https://mooc2.aiat.or.th/" target="_blank" rel="noopener noreferrer">AIAT course catalogue</a></li></ul></div>
           </article>
-          <article id="exp-house-season-4" data-category="mentoring" data-sort-date="2024-00-00" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/exp-house-season-4.jpg" width="1200" height="800" alt="EXP House team graphic for Super AI Engineer Season 4." loading="lazy" decoding="async"><figcaption>Team graphic · Super AI Engineer / AIAT</figcaption></figure>
+          <article id="exp-house-season-4" data-category="mentoring" data-sort-date="2024-00-00" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/exp-house-season-4.webp" width="1100" height="733" alt="EXP House team graphic for Super AI Engineer Season 4." loading="lazy" decoding="async"><figcaption>Team graphic · Super AI Engineer / AIAT</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date">2024 · Season 4</p><span class="engagement-tag mentoring">Mentoring</span></div>
-            <h3>Professor Coach, SuperAI Engineer</h3>
+            <h2>Professor Coach, SuperAI Engineer</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/talk-logos/exp-house.png" width="192" height="82" alt="" loading="lazy" decoding="async">
@@ -380,10 +384,10 @@
             <p>I coached the EXP House team during the program’s AI training activities.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://www.facebook.com/share/p/18SuJw3JSw/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Meet the EXP House team</a></li></ul></div>
           </article>
-          <article id="cud-hackathon-2024" data-category="mentoring" data-sort-date="2024-00-00" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/cud-hackathon-2024-poster.png" width="1754" height="992" alt="CUD Hackathon 2024 poster: Innovations for Equitable Education." loading="lazy" decoding="async"><figcaption>2024 event poster · CUD Hackathon</figcaption></figure>
+          <article id="cud-hackathon-2024" data-category="mentoring" data-sort-date="2024-00-00" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/cud-hackathon-2024-poster.webp" width="1100" height="622" alt="CUD Hackathon 2024 poster: Innovations for Equitable Education." loading="lazy" decoding="async"><figcaption>2024 event poster · CUD Hackathon</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2024">2024</time></p><span class="engagement-tag mentoring">Mentoring</span></div>
-            <h3>Technical Staff, CUD Hackathon</h3>
+            <h2>Technical Staff, CUD Hackathon</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/talk-logos/satit-chula.png" width="63" height="90" alt="" loading="lazy" decoding="async">
@@ -393,10 +397,10 @@
             <p>I mentored high-school teams developing and pitching prototypes for more equitable education, with guidance on AI, programming, and mechanical design.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://satitm.chula.ac.th/cudhackathon/" target="_blank" rel="noopener noreferrer">Official 2024 event page</a></li></ul></div>
           </article>
-          <article id="super-ai-season-3" data-category="mentoring" data-sort-date="2023-04-00" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/super-ai-engineer-season-3-banner.png" width="1802" height="990" alt="AI and Robotics for All: Super AI Engineer Season 3 banner." loading="lazy" decoding="async"><figcaption>Program banner · Super AI Engineer Season 3</figcaption></figure>
+          <article id="super-ai-season-3" data-category="mentoring" data-sort-date="2023-04-00" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/super-ai-engineer-season-3-banner.webp" width="1100" height="604" alt="AI and Robotics for All: Super AI Engineer Season 3 banner." loading="lazy" decoding="async"><figcaption>Program banner · Super AI Engineer Season 3</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date">Jan–Apr 2023 · Season 3</p><span class="engagement-tag mentoring">Mentoring</span></div>
-            <h3>Teaching Assistant, SuperAI Engineer</h3>
+            <h2>Teaching Assistant, SuperAI Engineer</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/talk-logos/exp-house.png" width="192" height="82" alt="" loading="lazy" decoding="async">
@@ -407,10 +411,10 @@
             <p>I mentored participants across eight hackathons, helping them prepare datasets, choose models, and evaluate solutions for computer vision, prediction, search, and reinforcement learning.</p>
             <ul class="engagement-resources" aria-label="Resources"><li><a href="https://www.youtube.com/watch?v=luohRGZ3Mvg" target="_blank" rel="noopener noreferrer">Watch the EXP House recap</a></li><li><a href="https://superai.aiat.or.th/2023/activity-overview/" target="_blank" rel="noopener noreferrer">Season 3 activities</a></li></ul></div>
           </article>
-          <article id="cud-hackathon" data-category="mentoring" data-sort-date="2023-00-00" class="engagement engagement-visual">
-            <figure class="engagement-figure"><img src="/assets/talk-media/cud-hackathon-2023-group.png" width="2048" height="1365" alt="Group photo of participants and staff on stage at CUD Hackathon 2023." loading="lazy" decoding="async"><figcaption>2023 group photo · CUD Hackathon</figcaption></figure>
+          <article id="cud-hackathon" data-category="mentoring" data-sort-date="2023-00-00" class="engagement rise">
+            <figure class="engagement-figure"><img src="/assets/previews/cud-hackathon-2023-group.webp" width="1100" height="733" alt="Group photo of participants and staff on stage at CUD Hackathon 2023." loading="lazy" decoding="async"><figcaption>2023 group photo · CUD Hackathon</figcaption></figure>
             <div class="engagement-copy"><div class="engagement-meta"><p class="engagement-date"><time datetime="2023">2023</time></p><span class="engagement-tag mentoring">Mentoring</span></div>
-            <h3>Technical Staff, CUD Hackathon</h3>
+            <h2>Technical Staff, CUD Hackathon</h2>
             <p class="engagement-event engagement-event-with-logos">
               <span class="engagement-logos">
                 <img src="/assets/talk-logos/satit-chula.png" width="63" height="90" alt="" loading="lazy" decoding="async">
@@ -422,10 +426,20 @@
           </article>
         </div>
       </section>
-    </main>
+    </div>
+  </main>
 
-    <footer>© <span id="year">2026</span> Saksorn Ruangtanusak</footer>
-  </div>
+  <footer class="foot">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Saksorn Ruangtanusak</span>
+      <nav aria-label="Contact">
+        <a href="mailto:saksorn.ruang@gmail.com">Email</a>
+        <a href="https://scholar.google.com/citations?user=xvEb1Q0AAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Scholar</a>
+        <a href="https://www.linkedin.com/in/saksorn" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com/saksornr" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </footer>
   <script src="script.js"></script>
   <script src="talks.js" defer></script>
 </body>
