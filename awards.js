@@ -1,14 +1,10 @@
 import { arc, disc, face, superAI } from './relief.js';
 
-// The medal case. Each medal is struck from its entry further down the page: the relief is
-// painted as a height map, then lit as metal and hard enamel. Drag to spin it; click to read about it.
+// The medal case. Each medal is struck from its entry further down the page, with the
+// organiser's logo inlaid: the relief is painted as a height map, then lit as metal and hard enamel. Drag to spin it; click to read about it.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shelf = document.querySelector('.medals');
 const METAL = { gold: [1, .66, .21], silver: [.88, .9, .93] };
-const ENAMEL = {
-  blue: [.01, .13, .72], red: [.62, .008, .03], violet: [.2, .035, .66], teal: [0, .3, .32],
-  green: [.005, .3, .08], orange: [.85, .14, .005], rose: [.72, .03, .24], gold: [0, 0, 0],
-};
 // Outlines in polar form: radius for an angle, 1 at the widest.
 const polygon = (n, soft) => a => {
   const s = Math.PI * 2 / n, r = Math.cos(s / 2) / Math.cos((((a % s) + s) % s) - s / 2);
@@ -27,11 +23,11 @@ const radii = shape => {
 
 /* Relief ------------------------------------------------------------------- */
 const tone = (height, polish, enamel) => `rgb(${height * 255} ${polish * 255} ${enamel * 255})`;
-function paint(size, draw) {
+function paint(size, draw, base = tone(.62, 1, 0)) {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const g = c.getContext('2d');
-  g.fillStyle = tone(.62, 1, 0);
+  g.fillStyle = base;
   g.fillRect(0, 0, size, size);
   g.translate(size / 2, size / 2);
   g.scale(size / 2000, size / 2000);
@@ -50,23 +46,42 @@ const fit = (g, text, weight, size, width) => {
   if (w > width) g.font = `${weight} ${size *= width / w}px ${face}`;
   return size;
 };
+const inner = m => Math.min(800, Math.min(...m.edge) * 1000 - 118);
+// The organiser's logo, centred in the disc and scaled so its corners stay inside.
+function logoBox(m) {
+  const k = inner(m) / 800, { naturalWidth: w, naturalHeight: h } = m.logo, s = m.span * k / Math.max(w, h);
+  const x = w * s, y = h * s, room = Math.min(1, (inner(m) - 215 * k) * 2 * .97 / Math.hypot(x * .9, y * .9));
+  return [-x * room / 2, -y * room / 2, x * room, y * room];
+}
+function silhouette(img, colour) {
+  const c = Object.assign(document.createElement('canvas'), { width: img.naturalWidth, height: img.naturalHeight }), g = c.getContext('2d');
+  g.drawImage(img, 0, 0);
+  g.globalCompositeOperation = 'source-in';
+  g.fillStyle = colour;
+  g.fillRect(0, 0, c.width, c.height);
+  return c;
+}
 function front(g, m) {
-  const D = Math.min(780, Math.min(...m.edge) * 1000 - 130), k = D / 780;
-  g.fillStyle = tone(.4, 1, 1); blank(g, m.edge, 88);
+  const D = inner(m), k = D / 800;
+  g.fillStyle = tone(.4, 1, 1); blank(g, m.edge, 78);
   g.fillStyle = tone(.66, 1, 0); disc(g, D);
-  g.fillStyle = tone(.4, 0, 0); disc(g, D - 24 * k);
-  g.fillStyle = tone(.66, 1, 0); disc(g, D - 212 * k);
-  g.fillStyle = tone(.4, 1, 1); disc(g, D - 238 * k);
-  g.fillStyle = tone(.78, 1, 0);
-  arc(g, m.name.toUpperCase(), { r: D - 118 * k, size: 122 * k, weight: 750, track: .06, span: 4.5 });
-  arc(g, m.date, { r: D - 118 * k, at: Math.PI, size: 92 * k, weight: 650, under: true, track: .04, span: 1.15 });
-  g.fillStyle = tone(1, 1, 0);
-  g.textAlign = 'center';
-  g.textBaseline = 'alphabetic';
-  const size = fit(g, m.place, 800, 490 * k, 900 * k);
-  const base = m.word ? size * .36 - 62 * k : size * .36;
-  g.fillText(m.place, 0, base);
-  if (m.word) { fit(g, m.word.toUpperCase(), 750, 122 * k, 560 * k); g.fillText(m.word.toUpperCase(), 0, base + 168 * k); }
+  g.fillStyle = tone(.4, 0, 0); disc(g, D - 20 * k);
+  g.fillStyle = tone(.66, 1, 0); disc(g, D - 176 * k);
+  g.fillStyle = tone(.4, 1, 1); disc(g, D - 198 * k);
+  g.fillStyle = tone(.8, 1, 0);
+  arc(g, m.name.toUpperCase(), { r: D - 98 * k, size: 106 * k, weight: 750, track: .06, span: 3.9 });
+  arc(g, `${m.place} ${m.word}`.trim().toUpperCase(), { r: D - 98 * k, at: Math.PI, size: 122 * k, weight: 850, under: true, track: .08, span: 1.5 });
+  const [x, y, w, h] = logoBox(m);
+  if (m.inlay === 'inlay') { // a raised wire around each field of enamel
+    const wire = silhouette(m.logo, tone(.66, 1, 0));
+    for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, d = 13 * k; g.drawImage(wire, x + Math.cos(a) * d, y + Math.sin(a) * d, w, h); }
+  }
+  g.drawImage(silhouette(m.logo, m.inlay === 'metal' ? tone(.7, 1, 0) : m.inlay === 'flat' ? tone(.5, 1, 1) : tone(.44, 1, 1)), x, y, w, h);
+}
+// The enamel colours, in the same place as the relief.
+function colours(g, m) {
+  g.fillStyle = m.disc; disc(g, inner(m) - 180 * inner(m) / 800);
+  if (m.logo && m.inlay !== 'metal') g.drawImage(m.logo, ...logoBox(m));
 }
 function back(g, m) {
   g.fillStyle = tone(.34, 0, 0); blank(g, m.edge, 88);
@@ -107,7 +122,7 @@ void main() {
 }`;
 const FRAG = `#version 300 es
 precision highp float;
-uniform sampler2D uFront, uBack; uniform mat3 uTurn; uniform vec3 uMetal, uEnamel; uniform float uRays;
+uniform sampler2D uFront, uBack, uInk; uniform mat3 uTurn; uniform vec3 uMetal; uniform float uRays, uPlain;
 in vec3 vPos, vNor, vAt; out vec4 o;
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float grain(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
@@ -163,11 +178,13 @@ void main() {
   c *= mix(vec3(1.), mix(vec3(1.), uMetal, .5), clamp((1. - hollow) * 1.6, 0., 1.)) * clamp(hollow, .12, 1.1);
   if (enamel > 0.) {
     // Glass over an engine-turned ground, then a clear polished surface.
+    vec3 ink = pow(texture(uInk, vPos.xy * .5 + .5).rgb, vec3(2.2));
+    float pale = smoothstep(.45, .9, dot(ink, vec3(.333)));
     float a = atan(vPos.y, vPos.x), fan = sin(a * uRays), px = fwidth(a * uRays);
-    fan = mix(fan, 0., smoothstep(.8, 2.4, px)) ;
-    vec3 under = normalize(uTurn * normalize(vec3(vec2(-sin(a), cos(a)) * fan * .17 + vPos.xy * .34, 1.)));
+    fan = mix(fan, 0., smoothstep(.8, 2.4, px)) * step(uPlain, r); // logos sit on plain glass
+    vec3 under = normalize(uTurn * normalize(vec3(vec2(-sin(a), cos(a)) * fan * mix(.17, .025, pale) + vPos.xy * .34, 1.)));
     float glow = dot(studio(reflect(-V, under), .4), vec3(.333));
-    vec3 deep = uEnamel * (.1 + 1.25 * glow) + uEnamel * uEnamel * .4 * glow;
+    vec3 deep = ink * mix(.14 + 1.25 * glow, .62 + .45 * glow, pale) + ink * ink * .4 * glow * (1. - pale);
     float fres = .045 + .955 * pow(1. - max(dot(smoothN, V), 0.), 5.);
     vec3 e = deep * clamp(hollow, .3, 1.) + fres * studio(reflect(-V, smoothN), .02) * 2.;
     c = mix(c, e, enamel);
@@ -230,6 +247,13 @@ function mint() {
     gl.deleteFramebuffer(fb); gl.deleteTexture(src); gl.deleteTexture(half);
     return out;
   }
+  function tint(art) {
+    const t = texture(0, true);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, art);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    return t;
+  }
   // A blank with a rounded edge, cut to the outline.
   function blankMesh(edge) {
     const T = .06, B = .022, data = [], at = i => { const a = i / STEPS * Math.PI * 2, r = edge[(i + STEPS) % STEPS]; return [Math.sin(a) * r, Math.cos(a) * r]; };
@@ -258,7 +282,7 @@ function mint() {
   }
   return {
     canvas,
-    make: m => ({ mesh: blankMesh(m.edge), front: strike(paint(768, g => (m.real ? superAI(g, tone) : front(g, m)))), back: strike(paint(512, g => back(g, m))), metal: METAL[m.metal], enamel: ENAMEL[m.enamel] }),
+    make: m => ({ mesh: blankMesh(m.edge), front: strike(paint(768, g => (m.real ? superAI(g, tone) : front(g, m)))), back: strike(paint(512, g => back(g, m))), metal: METAL[m.metal], plain: m.inlay === 'metal' ? 0 : inner(m) / 1000, ink: tint(paint(768, g => colours(g, m), m.colour)) }),
     shoot(k, size, yaw, pitch) {
       if (canvas.width !== size) canvas.width = canvas.height = size;
       const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
@@ -269,9 +293,9 @@ function mint() {
       gl.useProgram(coin.p);
       gl.uniformMatrix3fv(coin.u('uTurn'), false, [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy]);
       gl.uniform3fv(coin.u('uMetal'), k.metal);
-      gl.uniform3fv(coin.u('uEnamel'), k.enamel);
       gl.uniform1f(coin.u('uRays'), 72);
-      [k.front, k.back].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(coin.u(i ? 'uBack' : 'uFront'), i); });
+      gl.uniform1f(coin.u('uPlain'), k.plain);
+      [k.front, k.back, k.ink].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(coin.u(['uFront', 'uBack', 'uInk'][i]), i); });
       gl.activeTexture(gl.TEXTURE0);
       gl.bindVertexArray(k.mesh.vao);
       gl.drawArrays(gl.TRIANGLES, 0, k.mesh.count);
@@ -281,10 +305,12 @@ function mint() {
 
 /* The case ----------------------------------------------------------------- */
 const coins = [...document.querySelectorAll('.entry[data-medal]')].map((entry, n) => {
-  const [metal, shape, enamel] = entry.dataset.medal.split(' ');
+  const [metal, shape, colour, middle] = entry.dataset.medal.split(' '), [inlay, span] = (entry.dataset.inlay ?? '').split(' ');
+  let logo = null;
+  if (entry.dataset.logo) { logo = new Image(); logo.src = entry.dataset.logo; }
   const result = entry.querySelector('.award-result');
   const m = {
-    metal, enamel, edge: radii(shape), real: entry.id === 'super-ai-2022',
+    metal, colour, disc: middle, logo, inlay, span: +span, edge: radii(shape), real: entry.id === 'super-ai-2022',
     place: result.firstChild.textContent.trim(), word: result.querySelector('small')?.textContent ?? '',
     name: entry.querySelector('.entry-title').textContent.trim(), date: entry.querySelector('.entry-date').textContent.trim(),
   };
@@ -306,7 +332,7 @@ shelf.hidden = false;
 // Without WebGL the case shows photographs of the same medals.
 const photos = () => { for (const c of coins) { const i = new Image(); i.src = `assets/medals/${c.id}.webp`; i.alt = ''; i.draggable = false; c.coin.replaceChildren(i); } };
 
-await Promise.race([Promise.all([500, 700, 800].map(w => document.fonts.load(`${w} 40px Inter`))), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
+await Promise.race([Promise.all([...[600, 700, 800].map(w => document.fonts.load(`${w} 40px Inter`)), ...coins.map(c => c.m.logo?.decode())]), new Promise(r => setTimeout(r, 4000))]).catch(() => {});
 let press = null;
 try {
   press = mint();
