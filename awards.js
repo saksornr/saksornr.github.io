@@ -356,6 +356,7 @@ function run() {
     const dt = Math.min(.034, (now - before) / 1000 || .016);
     before = now;
     const size = Math.round(coins[0].coin.clientWidth * 1.16 * Math.min(2, Math.max(1.5, devicePixelRatio)));
+    if (!size) return; // hidden in machine view; coming back into sight wakes it
     for (const c of coins) {
       if (!c.awake) continue;
       if (held?.c !== c) {
