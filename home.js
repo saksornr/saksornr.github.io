@@ -28,6 +28,7 @@ const mix = (a, b, t) => a + (b - a) * t;
 let from = 0, to = 0, part = 0;
 function readScroll() {
   const box = story.getBoundingClientRect();
+  if (!box.height) return; // hidden in machine view
   const run = box.height - stage.offsetHeight;
   const p = clamp(-box.top / run) * (SCENES.length - 1 + HOLD);
   from = Math.min(Math.floor(p), SCENES.length - 1);
@@ -477,6 +478,7 @@ const widthOf = el => {
 };
 function fitName() {
   const wide = widthOf(english);
+  if (!wide) return; // hidden in machine view
   story.style.setProperty('--em', (wide - .06).toFixed(3));
   story.style.setProperty('--th', Math.min(matchMedia('(max-width: 860px)').matches ? .86 : .97, wide / widthOf(thai)).toFixed(3));
 }

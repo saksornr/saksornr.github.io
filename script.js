@@ -3,6 +3,87 @@
   const year = document.querySelector('#year');
   if (year) year.textContent = String(new Date().getFullYear());
 
+  // Human or machine: the same page as plain, unstyled HTML. The choice follows the visitor around.
+  const root = document.documentElement, main = document.querySelector('main'), source = main.cloneNode(true);
+  const view = document.createElement('button');
+  view.type = 'button';
+  view.className = 'view glass';
+  view.setAttribute('role', 'switch');
+  view.setAttribute('aria-label', 'Machine view');
+  view.innerHTML = '<span>Human</span><span>Machine</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.500 7-5 5 5 5m7-10 5 5-5 5"/></svg>';
+  document.querySelector('.bar .mark').after(view);
+  const bornMachine = root.classList.contains('machine');
+  const make = (tag, text, attrs = {}) => { const el = Object.assign(document.createElement(tag), attrs); if (text) el.textContent = text; return el; };
+  const KEEP = /^(H[1-6]|P|UL|OL|LI|A|STRONG|EM|SMALL|SUP|SUB|TIME|BR|ARTICLE|SECTION|CODE|PRE|BLOCKQUOTE)$/;
+  const SKIP = /^(SVG|CANVAS|BUTTON|INPUT|LABEL|SCRIPT|STYLE|NOSCRIPT|DIALOG|NAV)$/i;
+  const BLOCK = 'h1,h2,h3,h4,p,ul,ol,article,section,figure,div,details';
+  function plain(node, into) {
+    for (const n of node.childNodes) {
+      if (n.nodeType === 3) into.append(n.data.replace(/\s+/g, ' '));
+      if (n.nodeType !== 1) continue;
+      if (n.matches('.name')) { into.append(`${n.children[0].textContent} (${n.children[1].textContent})`); continue; }
+      if (SKIP.test(n.tagName) || n.getAttribute('aria-hidden') === 'true' || (n.hidden && !n.matches('.example'))) continue;
+      let el = into;
+      const picture = n.matches('a') && !n.textContent.trim() && n.querySelector('img');
+      if (picture || n.tagName === 'IMG') {
+        const img = picture || n;
+        if (img.alt && (picture || img.closest('figure'))) into.append(make('p')), into.lastChild.append(make('a', `Image: ${img.alt}`, { href: picture ? n.href : img.src }));
+        else if (img.alt && !img.matches('.portrait')) into.append(img.alt);
+      } else {
+        if (KEEP.test(n.tagName)) el = make(n.tagName);
+        else if (n.tagName === 'SUMMARY') el = make('p');
+        else if (/^(DIV|FIGCAPTION)$/.test(n.tagName) && !n.querySelector(BLOCK)) el = make('p');
+        if (el !== into) {
+          if (n.id) el.id = n.id;
+          if (n.lang) el.lang = n.lang;
+          if (n.tagName === 'A') el.href = n.getAttribute('href');
+          if (n.dateTime) el.dateTime = n.dateTime;
+        }
+        plain(n, el);
+        if (el !== into && (el.textContent.trim() || el.tagName === 'BR')) into.append(el);
+      }
+      if (n.nextSibling?.nodeType === 1) into.append(' ');
+    }
+    return into;
+  }
+  function machinePage() {
+    const page = make('div', '', { className: 'machine-view' });
+    const links = list => { const ul = make('ul'); for (const a of list) { const li = make('li'); li.append(make('a', a.textContent.trim(), { href: a.getAttribute('href') })); ul.append(li); } return ul; };
+    page.append(make('p', document.title), make('p', document.querySelector('meta[name=description]')?.content), make('p', 'Pages:'), links(document.querySelectorAll('.nav a')), make('hr'));
+    page.append(plain(main.querySelector('#cards') ? main : source, make('main'))); // the skills are listed by script
+    page.append(make('hr'), make('p', 'Contact:'), links(document.querySelectorAll('.foot nav a')));
+    return page;
+  }
+  let place = 0;
+  function show(machine) {
+    root.classList.toggle('machine', machine);
+    view.setAttribute('aria-checked', String(machine));
+    document.querySelector('.machine-view')?.remove();
+    if (machine) main.before(machinePage());
+  }
+  view.setAttribute('aria-checked', String(bornMachine));
+  view.addEventListener('click', () => {
+    const machine = !root.classList.contains('machine');
+    try { if (machine) localStorage.view = 'machine'; else localStorage.removeItem('view'); } catch {}
+    const url = new URL(location.href);
+    if (url.searchParams.has('view')) { url.searchParams.delete('view'); history.replaceState(null, '', url); }
+    // A page that loaded as text has never laid out its pictures, so it starts afresh.
+    if (!machine && bornMachine) return location.reload();
+    const change = () => {
+      if (machine) place = scrollY;
+      show(machine);
+      scrollTo({ top: machine ? 0 : place, behavior: 'instant' });
+      dispatchEvent(new Event('resize'));
+    };
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return change();
+    root.classList.add('is-switching');
+    document.startViewTransition(change).finished.finally(() => root.classList.remove('is-switching'));
+  });
+  if (bornMachine) {
+    const begin = () => { show(true); if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); };
+    if (document.readyState === 'complete') begin(); else addEventListener('DOMContentLoaded', begin);
+  }
+
   // The lens rests on the current page and slides to whatever is pointed at.
   const nav = document.querySelector('.nav');
   const lens = nav.querySelector('.lens');
@@ -47,7 +128,7 @@
 
   // Chromium can bend what lies behind the glass. Elsewhere it stays frosted.
   const chromium = navigator.userAgentData?.brands.some(b => b.brand === 'Chromium');
-  if (chromium && matchMedia('(min-width: 861px)').matches) {
+  if (chromium && nav.offsetWidth && matchMedia('(min-width: 861px)').matches) {
     const { width, height } = nav.getBoundingClientRect();
     const w = Math.round(width), h = Math.round(height), r = h / 2, rim = 15;
     const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h });

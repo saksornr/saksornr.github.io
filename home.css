@@ -120,7 +120,7 @@
 }
 
 @media (max-width: 860px) {
-  .reveal { left: auto; right: 16px; top: 13px; margin: 0; }
+  .reveal { left: auto; right: 16px; top: 70px; margin: 0; }
   .hero h1 .name .th { line-height: calc(.9 / var(--th, .8)); }
   /* The portrait takes what the name, the line under it and the tab bar leave free. */
   .story { --name: min(calc((100vw - 2 * var(--gutter)) / var(--em, 6.3)), 15svh); }
