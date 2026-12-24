@@ -42,6 +42,7 @@ function readScroll() {
     el.style.setProperty('--y', y.toFixed(1));
     el.classList.toggle('on', o > .5);
   });
+  if ((from || part) && story.classList.contains('show-photo')) showPhoto(false); // the dots take over again
   const t = smooth(.3, .7, part);
   const bg = [0, 1, 2].map(c => Math.round(255 * mix(SCENES[from].bg[c], SCENES[to].bg[c], t)));
   story.style.setProperty('--stage', `rgb(${bg})`);
@@ -458,20 +459,54 @@ async function start() {
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(stage);
   new ResizeObserver(() => { measure(); wake(); }).observe(stage);
   addEventListener('scroll', wake, { passive: true });
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); story.classList.remove('is-live'); visible = false; });
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); story.classList.remove('is-live', 'show-photo'); story.querySelector('.reveal').hidden = true; visible = false; });
 
   measure();
   wake();
   story.classList.add('is-live');
+  story.querySelector('.reveal').hidden = false;
 }
 
-// The name spans the page whatever font the visitor has.
-const name = story.querySelector('h1');
-function fitName() {
+// The name spans the page whatever font the visitor has. The Thai one is set to the same width,
+// but a little smaller at most: its marks need room above and below the line.
+const name = story.querySelector('.name'), [english, thai] = name.children;
+const widthOf = el => {
   const line = document.createRange();
-  line.selectNodeContents(name);
-  story.style.setProperty('--em', (line.getBoundingClientRect().width / parseFloat(getComputedStyle(name).fontSize) - .06).toFixed(3));
+  line.selectNodeContents(el);
+  return line.getBoundingClientRect().width / parseFloat(getComputedStyle(el).fontSize);
+};
+function fitName() {
+  const wide = widthOf(english);
+  story.style.setProperty('--em', (wide - .06).toFixed(3));
+  story.style.setProperty('--th', Math.min(matchMedia('(max-width: 860px)').matches ? .86 : .97, wide / widthOf(thai)).toFixed(3));
 }
+// Press the name, large or in the bar, to read it in Thai and back.
+const mark = document.querySelector('.mark'), markName = mark.querySelector('.mark-name');
+const names = { en: markName.textContent, th: thai.textContent };
+function speak() {
+  const toThai = thai.hasAttribute('aria-hidden');
+  thai.toggleAttribute('aria-hidden', !toThai);
+  english.toggleAttribute('aria-hidden', toThai);
+  for (const el of [thai, english]) if (el.hasAttribute('aria-hidden')) el.setAttribute('aria-hidden', 'true');
+  markName.textContent = toThai ? names.th : names.en;
+  markName.lang = toThai ? 'th' : 'en';
+}
+name.addEventListener('click', speak);
+mark.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  if (scrollY > innerHeight * .5) scrollTo({ top: 0, behavior: still ? 'instant' : 'smooth' });
+  speak();
+});
+
+// The photo behind the dots.
+const reveal = story.querySelector('.reveal');
+function showPhoto(on) {
+  story.classList.toggle('show-photo', on);
+  reveal.querySelector('b').textContent = on ? 'dots' : 'photo';
+}
+reveal.addEventListener('click', () => showPhoto(!story.classList.contains('show-photo')));
+
 fitName();
 document.fonts.ready.then(fitName);
 document.fonts.addEventListener('loadingdone', fitName);

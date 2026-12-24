@@ -28,8 +28,10 @@
   height: min(85svh, 108vw);
   max-width: none;
   translate: -50% 0;
-  -webkit-mask: radial-gradient(48% 43% at 47% 36%, #000 58%, transparent 100%);
-  mask: radial-gradient(48% 43% at 47% 36%, #000 58%, transparent 100%);
+  -webkit-mask: linear-gradient(transparent, #000 11%), radial-gradient(48% 43% at 47% 36%, #000 58%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(transparent, #000 11%), radial-gradient(48% 43% at 47% 36%, #000 58%, transparent 100%);
+  mask-composite: intersect;
   transition: opacity 1.1s ease;
 }
 .hero h1 {
@@ -41,6 +43,21 @@
   margin-left: -.05em;
   white-space: nowrap;
 }
+/* The name: English and Thai share one box, so nothing moves when they trade places */
+.name { display: grid; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; white-space: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.name > span { grid-area: 1 / 1; transition: opacity .45s ease, filter .45s ease, translate .6s var(--out), visibility .45s; }
+.name > [aria-hidden] { opacity: 0; visibility: hidden; filter: blur(14px); translate: 0 .12em; }
+.name .th { align-self: end; justify-self: start; font-size: calc(1em * var(--th, .8)); line-height: calc(.95 / var(--th, .8)); letter-spacing: -.02em; }
+.name:focus-visible { outline-offset: 8px; border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) { .name > span { transition: none; } }
+/* Dots or photo */
+.reveal { position: absolute; z-index: 2; left: 50%; top: 40svh; margin-left: min(34svh, 42vw); display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 5px 17px 5px 6px; border: 0; border-radius: 99px; background: rgb(255 255 255 / .78); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 0 0 .5px rgb(0 0 0 / .1), 0 8px 30px rgb(0 0 0 / .12); color: var(--ink); font: 500 15px/1 var(--display); letter-spacing: -.01em; cursor: pointer; }
+.reveal[hidden] { display: none; }
+.reveal :is(i, b) { font: inherit; }
+.reveal:active { scale: .96; }
+.reveal img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.show-photo .reveal img { opacity: 0; }
+.show-photo .reveal::before { content: ""; position: absolute; left: 6px; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle, #1d1d1f 1.5px, transparent 1.9px) center / 6px 6px; }
 .hero-foot {
   position: relative;
   width: 100%;
@@ -69,7 +86,9 @@
   .js .stage { position: sticky; top: 0; height: 100svh; overflow: clip; background: var(--stage, #fff); }
   .js .field { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 1.1s ease; }
   .js .is-live .field { opacity: 1; }
-  .js .is-live .portrait { opacity: 0; }
+  .js .is-live .portrait { opacity: 0; clip-path: circle(0 at 47% 38%); transition: clip-path .9s var(--out), opacity .3s ease .5s; }
+  .js .is-live.show-photo .portrait { opacity: 1; clip-path: circle(75% at 47% 38%); transition: clip-path 1.2s var(--out), opacity .2s ease; }
+  .js .is-live.show-photo .field { opacity: 0; transition: opacity .7s ease .15s; }
   /* Without WebGL the photo carries the About scene too */
   .js .story:not(.is-live) .about .spot { background: url(assets/previews/portrait.webp) center / contain no-repeat; mask: radial-gradient(48% 43% at 47% 36%, #000 58%, transparent 100%); }
   .js .scene { position: absolute; inset: 0; min-height: 0; background: none !important; opacity: var(--o, 0); pointer-events: none; }
@@ -101,11 +120,13 @@
 }
 
 @media (max-width: 860px) {
+  .reveal { left: auto; right: 16px; top: 13px; margin: 0; }
+  .hero h1 .name .th { line-height: calc(.9 / var(--th, .8)); }
   /* The portrait takes what the name, the line under it and the tab bar leave free. */
   .story { --name: min(calc((100vw - 2 * var(--gutter)) / var(--em, 6.3)), 15svh); }
   .portrait { top: 9svh; height: min(calc((91svh - 212px - 1.8 * var(--name)) * 1.2), 116vw); }
   .hero h1 { font-size: var(--name); line-height: .9; }
-  .hero h1 span { display: block; }
+  .hero h1 .last { display: block; }
   .hero-foot { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 12px; }
   .hero-foot p { font-size: clamp(15px, 2.3svh, 21px); }
   .hero { padding-bottom: 86px; }
@@ -130,12 +151,23 @@
   .js .strands h3 { font-size: clamp(17px, 2.7svh, 30px); }
   .js .strands p { margin-top: 3px; font-size: clamp(13.5px, 1.95svh, 19px); line-height: 1.32; }
 }
+@media (max-width: 480px) {
+  .reveal { gap: 7px; padding-right: 14px; }
+  .reveal i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .reveal b { display: inline-block; }
+  .reveal b::first-letter { text-transform: uppercase; }
+}
+@media (max-width: 380px) {
+  .reveal { padding: 5px; }
+  .reveal b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 /* Phones on their side: no pinned stage, a compact opening */
 @media (max-height: 519px) {
+  .reveal { display: none; }
   .hero { min-height: 0; align-items: flex-start; padding-block: 84px 40px; }
   .portrait { left: auto; right: 2vw; top: 6svh; height: 86svh; translate: 0; }
   .hero h1 { width: auto; font-size: min(7.4vw, 19svh); line-height: .95; }
-  .hero h1 span { display: block; }
+  .hero h1 .last { display: block; }
   .hero-foot { width: 56vw; flex-direction: column; align-items: flex-start; gap: 6px; }
 }
 
