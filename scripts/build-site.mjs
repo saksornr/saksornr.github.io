@@ -58,6 +58,7 @@ async function renderPreview() {
     // The dot portrait needs WebGL. Without it the hero shows the photo, which is a fine preview too.
     await page.waitForFunction(() => document.documentElement.dataset.field === 'ready', null, { timeout: 20000 });
     await page.evaluate(() => document.fonts.ready);
+    await page.addStyleTag({ content: '.reveal { display: none !important; }' });
     await page.waitForTimeout(800);
 
     return await page.screenshot({ animations: 'disabled', type: 'png' });
