@@ -8,22 +8,13 @@
 .medal:focus-visible { outline-offset: 10px; border-radius: 20px; }
 .medal b { display: block; max-width: 15em; font-size: 16px; font-weight: 600; line-height: 1.25; letter-spacing: -.018em; text-wrap: balance; }
 .medal small { display: block; margin-top: 3px; color: #a1a1a6; font-size: 14px; }
-.coin { position: relative; width: min(100%, 220px); aspect-ratio: 1; transform-style: preserve-3d; touch-action: pan-y; cursor: grab; will-change: transform; }
+.coin { position: relative; width: min(100%, 236px); aspect-ratio: 1; touch-action: pan-y; cursor: grab; }
 .coin:active { cursor: grabbing; }
-.coin > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.coin svg { display: block; width: 100%; height: 100%; }
-.coin .back, .coin.flip .front, .coin.flip .shine { visibility: hidden; } /* set by script: engines disagree on backface-visibility here */
-.coin.flip .back { visibility: visible; }
-.coin text { font-family: var(--display); font-weight: 700; text-anchor: middle; }
-.shine {
-  background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / .1) 42%, rgb(255 255 255 / .85) 50%, rgb(255 255 255 / .1) 58%, transparent 62%) calc(var(--shine, 0) * 1%) 0 / 340% 100% no-repeat;
-  mix-blend-mode: soft-light;
-}
-.floor { width: 58%; height: 12px; margin-top: -4px; border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent); opacity: .7; }
+.coin canvas, .coin img { position: absolute; left: -8%; top: -8%; width: 116%; height: 116%; }
 @media (max-width: 860px) {
   .case .opening { padding-top: 96px; }
   .medals { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 14px; }
-  .coin { width: min(100%, 158px); }
+  .coin { width: min(100%, 164px); }
   .medal { gap: 14px; }
   .medal b { font-size: 15px; }
 }

@@ -1,5 +1,7 @@
 // The home page story. One set of 20,000 dots takes five shapes while the page scrolls:
 // portrait, reactor fuel assembly, gold medal, Thailand, and four research symbols.
+import { superAI } from './relief.js';
+
 const N = 20000;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const story = document.querySelector('.story');
@@ -82,7 +84,7 @@ function coreShape() {
 }
 
 // Rejection-sample whatever `paint` draws, in a square of side 1 centred on zero.
-function sample(size, paint) {
+function sample(size, paint, even = 0) {
   const c = Object.assign(document.createElement('canvas'), { width: size, height: size });
   const g = c.getContext('2d', { willReadFrequently: true });
   g.translate(size / 2, size / 2);
@@ -90,44 +92,43 @@ function sample(size, paint) {
   paint(g);
   const { data } = g.getImageData(0, 0, size, size), hits = [];
   for (let i = 0; i < size * size; i++) if (data[i * 4 + 3] > 127) hits.push(i);
-  return () => {
+  const any = () => {
     const k = hits[Math.floor(rnd() * hits.length)];
     return [((k % size) + rnd()) / size - .5, .5 - (Math.floor(k / size) + rnd()) / size];
   };
+  if (!even) return any;
+  // Of a few candidates keep the one with the most room, so that fine lettering stays crisp.
+  const gap = Math.sqrt(hits.length / even) / size, cells = Math.ceil(1 / gap) + 2, grid = new Map();
+  return () => {
+    let best, room = -1;
+    for (let n = 0; n < 9 && room < gap * gap; n++) {
+      const p = any(), cx = Math.floor((p[0] + .5) / gap), cy = Math.floor((p[1] + .5) / gap);
+      let near = gap * gap;
+      for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) for (const q of grid.get((cy + j) * cells + cx + i) ?? []) near = Math.min(near, (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2);
+      if (near > room) { room = near; best = p; }
+    }
+    const key = Math.floor((best[1] + .5) / gap) * cells + Math.floor((best[0] + .5) / gap);
+    if (grid.has(key)) grid.get(key).push(best); else grid.set(key, [best]);
+    return best;
+  };
 }
 
+// The Super AI Engineer 2021 gold medal: its lettering, chip and circuit on a wide rim.
 function medalShape() {
   const out = new Float32Array(N * 4);
-  const relief = sample(460, g => {
-    for (const s of [-1, 1]) for (let i = 0; i < 9; i++) {
-      const a = Math.PI / 2 - s * (.32 + i * .285), R = .325;
-      g.save();
-      g.translate(Math.cos(a) * R, Math.sin(a) * R);
-      g.rotate(a - s * .62);
-      for (const k of [-1, 1]) { g.beginPath(); g.ellipse(k * .024, 0, .047, .017, k * .5, 0, 7); g.fill(); }
-      g.restore();
-    }
-  });
-  const star = sample(460, g => {
-    g.beginPath();
-    for (let i = 0; i < 10; i++) {
-      const a = -Math.PI / 2 + i * Math.PI / 5, R = i % 2 ? .092 : .215;
-      g.lineTo(Math.cos(a) * R, Math.sin(a) * R);
-    }
-    g.fill();
-  });
+  const relief = sample(1500, g => { g.scale(.0005, .0005); superAI(g, () => '#000', { ground: false, wire: 8 }); }, N * .7);
+  const ring = (r0, r1) => { const a = rnd() * 6.2832, R = Math.sqrt(r0 * r0 + rnd() * (r1 * r1 - r0 * r0)); return [Math.cos(a) * R, Math.sin(a) * R]; };
   for (let i = 0; i < N; i++) {
-    const u = rnd(), face = rnd() < .5 ? 1 : -1;
-    let x, y, z = face * .026, part = 0;
-    if (u < .3) { // rolled rim
-      const a = rnd() * 6.2832, b = rnd() * 6.2832, R = .47 + Math.cos(b) * .026;
-      x = Math.cos(a) * R; y = Math.sin(a) * R; z = Math.sin(b) * .036; part = 1;
-    } else if (u < .36) {
-      const a = rnd() * 6.2832, R = .415 + rnd() * .004;
-      x = Math.cos(a) * R; y = Math.sin(a) * R; part = 1;
-    } else if (u < .6) { [x, y] = relief(); part = 2; x *= face; z = face * .034; }
-    else if (u < .84) { [x, y] = star(); part = 2; z = face * .038; }
-    else { const a = rnd() * 6.2832, R = Math.sqrt(rnd()) * .45; x = Math.cos(a) * R; y = Math.sin(a) * R; }
+    const u = rnd();
+    let x, y, z = .03, part = 0; // 0 field, 1 rolled edge, 2 relief, 3 rim
+    if (u < .07) {
+      const a = rnd() * 6.2832, b = rnd() * 6.2832, R = .497 + Math.cos(b) * .008;
+      x = Math.cos(a) * R; y = Math.sin(a) * R; z = Math.sin(b) * .034; part = 1;
+    } else if (u < .11) { [x, y] = ring(.406, .411); part = 1; }
+    else if (u < .81) { [x, y] = relief(); part = 2; z = .036; }
+    else if (u < .88) { [x, y] = ring(.413, .492); part = 3; }
+    else if (u < .94) { [x, y] = ring(0, .403); z = .022; }
+    else { [x, y] = ring(rnd() < .5 ? .4 : 0, .49); z = -.03; }
     out.set([x, y, z, part], i * 4);
   }
   return out;
@@ -227,10 +228,10 @@ Dot shape(int k, vec3 C, float colour) {
     float glint = pow(max(0., sin(q.x * 3.2 + q.y * 1.6 + turn * 3.2 + 1.)), 7.);
     d.p = q * H * .94;
     d.c = mix(vec3(.62, .36, .06), vec3(1., .74, .26), .35 + .65 * back);
-    if (aMedal.w > 1.5) d.c = mix(d.c, vec3(1., .86, .5), .6);
+    if (aMedal.w > 1.5 && aMedal.w < 2.5) d.c = mix(d.c, vec3(1., .87, .52), .75);
     d.c += glint * vec3(.5, .42, .26);
-    d.s = H * .001 * (1.35 + glint * .9);
-    d.a = (aMedal.w < .5 ? .4 : .8) * mix(.12, 1., back);
+    d.s = H * .001 * (1.12 + glint * .6);
+    d.a = (aMedal.w < .5 ? .4 : aMedal.w > 2.5 ? .45 : .92) * mix(.08, 1., back);
   } else if (k == 3) {
     vec2 q = vec2(aLand.x - .5, .5 - aLand.y);
     float pace = uTime * (.25 + aRnd.w * .5), way = aRnd.y * 6.2832;
